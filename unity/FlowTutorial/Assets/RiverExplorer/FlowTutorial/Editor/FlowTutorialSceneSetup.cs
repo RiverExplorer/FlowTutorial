@@ -4,16 +4,21 @@
  * RiverExplorer is a registered trademark of Douglas Mark Royer.
  *
  * @file FlowTutorialSceneSetup.cs
- * @brief One menu item that sets up the Lesson 1 scene.
+ * @brief Menu items that set up the tutorial lesson scenes.
  *
- * The menu item opens Assets/Scenes/Lesson_01.unity and
- * makes sure the scene holds everything Lesson 1 needs:
- * the template camera, a screen-space Canvas registered
- * as the Flow.UI panel, an EventSystem the mouse can use,
- * and the bootstrap object that loads the Flow file.
- * Running it again changes nothing that is already right,
- * so it is safe to run after any manual edit.  Nothing is
- * wired by hand in the Inspector.
+ * Each menu item opens its lesson scene and makes sure
+ * the scene holds everything the lesson needs: the
+ * template camera, a screen-space Canvas registered as
+ * the Flow.UI panel, an EventSystem the mouse can use,
+ * and the bootstrap object that loads the lesson's Flow
+ * file.  A lesson scene that does not exist yet is
+ * created by copying the Lesson 1 scene, so every lesson
+ * starts from the same proven layout.  Running a menu
+ * item again changes nothing that is already right, so
+ * it is safe to run after any manual edit.  Nothing is
+ * wired by hand in the Inspector.  These menu items are
+ * authoring steps for building the tutorial; a reader
+ * only opens the finished scene and presses Play.
  */
 
 using UnityEditor;
@@ -35,6 +40,10 @@ namespace RiverExplorer.FlowTutorial.Editor
         const string Lesson01ScenePath =
             "Assets/Scenes/Lesson_01.unity";
 
+        /** @brief Where the Lesson 2 scene lives. */
+        const string Lesson02ScenePath =
+            "Assets/Scenes/Lesson_02.unity";
+
         /**
          * @brief Open Lesson_01 and give it the Flow pieces.
          * @note Saves the scene when it is done.  If another
@@ -46,6 +55,40 @@ namespace RiverExplorer.FlowTutorial.Editor
             "Set Up Lesson 01 Scene")]
         public static void SetUpLesson01Scene()
         {
+            SetUpLessonScene(Lesson01ScenePath,
+                "Flow/Lesson01-Flow.xml", "Lesson_01");
+        }
+
+        /**
+         * @brief Open Lesson_02 and give it the Flow pieces.
+         * @note Lesson_02 is created by copying Lesson_01
+         *       when it does not exist yet, so the camera,
+         *       Canvas, and EventSystem come with it; the
+         *       bootstrap is then pointed at the Lesson 2
+         *       Flow file.  Running this again only checks
+         *       the scene and saves it.
+         */
+        [MenuItem("RiverExplorer/Flow Tutorial/" +
+            "Set Up Lesson 02 Scene")]
+        public static void SetUpLesson02Scene()
+        {
+            SetUpLessonScene(Lesson02ScenePath,
+                "Flow/Lesson02-Flow.xml", "Lesson_02");
+        }
+
+        /**
+         * @brief Set up one lesson scene.
+         * @param ScenePath The scene asset path.
+         * @param FlowFile The lesson Flow file, relative
+         *        to StreamingAssets.
+         * @param SceneName The scene name for messages.
+         * @note A missing scene is copied from Lesson_01
+         *       first, which keeps every script reference
+         *       because the copy carries the same GUIDs.
+         */
+        static void SetUpLessonScene(string ScenePath,
+            string FlowFile, string SceneName)
+        {
             if (!EditorSceneManager
                     .SaveCurrentModifiedScenesIfUserWantsTo())
             {
@@ -53,18 +96,36 @@ namespace RiverExplorer.FlowTutorial.Editor
                     "cancelled; nothing was changed.");
                 return;
             }
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>
+                    (ScenePath) == null)
+            {
+                if (!AssetDatabase.CopyAsset(
+                        Lesson01ScenePath, ScenePath))
+                {
+                    Debug.LogError("[FLOW-TUTORIAL] Could " +
+                        "not create " + ScenePath +
+                        " by copying " + Lesson01ScenePath +
+                        ". Nothing was changed.");
+                    return;
+                }
+                AssetDatabase.Refresh();
+                Debug.Log("[FLOW-TUTORIAL] Created " +
+                    ScenePath + " by copying " +
+                    Lesson01ScenePath + ".");
+            }
             Scene LessonScene = EditorSceneManager.OpenScene(
-                Lesson01ScenePath, OpenSceneMode.Single);
+                ScenePath, OpenSceneMode.Single);
             EnsureCamera();
             EnsureFlowCanvas();
             EnsureEventSystem();
-            GameObject Bootstrap = EnsureBootstrap();
+            GameObject Bootstrap = EnsureBootstrap(FlowFile);
             EditorSceneManager.MarkSceneDirty(LessonScene);
             EditorSceneManager.SaveScene(LessonScene);
             Selection.activeGameObject = Bootstrap;
-            Debug.Log("[FLOW-TUTORIAL] Lesson_01 is set " +
-                "up and saved. Press Play: the Flow " +
-                "message should appear with an ACK button.");
+            Debug.Log("[FLOW-TUTORIAL] " + SceneName +
+                " is set up and saved. Press Play: the " +
+                "first Flow message should appear with " +
+                "an ACK button.");
         }
 
         /**
@@ -157,21 +218,22 @@ namespace RiverExplorer.FlowTutorial.Editor
 
         /**
          * @brief Make sure the bootstrap object exists.
+         * @param FlowFile The lesson Flow file, relative
+         *        to StreamingAssets.
          * @return The object carrying FlowTutorialBootstrap.
-         * @note Its FlowFile field names the Lesson 1 Flow
-         *       file in StreamingAssets; that is the one
-         *       value a later lesson changes.
+         * @note The FlowFile field is set to this lesson's
+         *       file every time, because a scene copied
+         *       from Lesson_01 still names the Lesson 1
+         *       file until this step corrects it.
          */
-        static GameObject EnsureBootstrap()
+        static GameObject EnsureBootstrap(string FlowFile)
         {
             FlowTutorialBootstrap Existing =
                 Object.FindFirstObjectByType
                     <FlowTutorialBootstrap>();
             if (Existing != null)
             {
-                if (string.IsNullOrEmpty(Existing.FlowFile))
-                    Existing.FlowFile =
-                        "Flow/Lesson01-Flow.xml";
+                Existing.FlowFile = FlowFile;
                 return Existing.gameObject;
             }
             GameObject BootstrapObject =
@@ -179,7 +241,7 @@ namespace RiverExplorer.FlowTutorial.Editor
             FlowTutorialBootstrap Bootstrap =
                 BootstrapObject.AddComponent
                     <FlowTutorialBootstrap>();
-            Bootstrap.FlowFile = "Flow/Lesson01-Flow.xml";
+            Bootstrap.FlowFile = FlowFile;
             return BootstrapObject;
         }
     }

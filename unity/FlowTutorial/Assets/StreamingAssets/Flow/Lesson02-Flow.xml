@@ -1,0 +1,46 @@
+<Flow>
+  <Require Library="Flow.UI" As="UI"/>
+  <Global>
+    <V Name="Visits" Type="Int32" Default="0"/>
+  </Global>
+  <Local>
+    <V Name="PlayerName" Type="String" Default="River"/>
+    <V Name="Score" Type="Int32" Default="0"/>
+    <V Name="HasKey" Type="Bool" Default="false"/>
+    <V Name="Nickname" Type="String"/>
+    <Task Name="Remember" AutoStart="true">
+      <Call CallableRef="UI.Ask">
+        <Param Name="Text" Value="Hello, ${PlayerName}. Your score is ${Score}, and this game has been visited ${Global.Visits} times."/>
+        <Param Name="Buttons" Value="ACK"/>
+      </Call>
+      <Wait EventRef="UI.Answered"/>
+      <Set VarRef="Score" Value="${Score} + 10"/>
+      <Set VarRef="Global.Visits" Value="${Global.Visits} + 1"/>
+      <Set VarRef="HasKey" Value="true"/>
+      <Call CallableRef="UI.Ask">
+        <Param Name="Text" Value="${PlayerName} picked up a key. The score is now ${Score}, HasKey is ${HasKey}, and visits is ${Global.Visits}."/>
+        <Param Name="Buttons" Value="ACK"/>
+      </Call>
+      <Wait EventRef="UI.Answered"/>
+      <If VarRef="Nickname" Op="!IsDefined">
+        <Then>
+          <Call CallableRef="UI.Ask">
+            <Param Name="Text" Value="Nickname holds no value yet, so Flow can tell it has not been set."/>
+            <Param Name="Buttons" Value="ACK"/>
+          </Call>
+          <Wait EventRef="UI.Answered"/>
+        </Then>
+      </If>
+      <Set VarRef="Nickname" Value="Captain"/>
+      <If VarRef="Nickname" Op="IsDefined">
+        <Then>
+          <Call CallableRef="UI.Ask">
+            <Param Name="Text" Value="Now Nickname is ${Nickname}, and Flow can tell it holds a value."/>
+            <Param Name="Buttons" Value="ACK"/>
+          </Call>
+          <Wait EventRef="UI.Answered"/>
+        </Then>
+      </If>
+    </Task>
+  </Local>
+</Flow>
