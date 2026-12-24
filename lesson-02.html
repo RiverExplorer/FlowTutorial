@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Variables — Learning Flow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+<span class="title">Learning Flow</span>
+<a href="index.html">Beginner lessons</a>
+<a href="#">Advanced examples (coming)</a>
+<a href="#">Reference A–Z (coming)</a>
+</header>
+<main>
+
+<h1>Lesson 2: Variables: remembering things</h1>
+<p>Lesson 1 showed a message and waited for an answer, but it remembered
+nothing. This lesson gives your Flow a memory. You will declare variables,
+put values in them, read those values back into a message, change them,
+and watch the next message change with them. That is the whole lesson, and
+it is the step that turns a fixed message into game logic.</p>
+<h2>The whole file</h2>
+<p>Here is the complete Flow file for this lesson. It is also in the
+repository as <code>examples/lesson-02/Lesson02-Flow.xml</code>, identical
+to what you see here.</p>
+<pre><code>&lt;Flow&gt;
+  &lt;Require Library=&quot;Flow.UI&quot; As=&quot;UI&quot;/&gt;
+  &lt;Global&gt;
+    &lt;V Name=&quot;Visits&quot; Type=&quot;Int32&quot; Default=&quot;0&quot;/&gt;
+  &lt;/Global&gt;
+  &lt;Local&gt;
+    &lt;V Name=&quot;PlayerName&quot; Type=&quot;String&quot; Default=&quot;River&quot;/&gt;
+    &lt;V Name=&quot;Score&quot; Type=&quot;Int32&quot; Default=&quot;0&quot;/&gt;
+    &lt;V Name=&quot;HasKey&quot; Type=&quot;Bool&quot; Default=&quot;false&quot;/&gt;
+    &lt;V Name=&quot;Nickname&quot; Type=&quot;String&quot;/&gt;
+    &lt;Task Name=&quot;Remember&quot; AutoStart=&quot;true&quot;&gt;
+      &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+        &lt;Param Name=&quot;Text&quot; Value=&quot;Hello, ${PlayerName}. Your score is ${Score}, and this game has been visited ${Global.Visits} times.&quot;/&gt;
+        &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+      &lt;/Call&gt;
+      &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+      &lt;Set VarRef=&quot;Score&quot; Value=&quot;${Score} + 10&quot;/&gt;
+      &lt;Set VarRef=&quot;Global.Visits&quot; Value=&quot;${Global.Visits} + 1&quot;/&gt;
+      &lt;Set VarRef=&quot;HasKey&quot; Value=&quot;true&quot;/&gt;
+      &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+        &lt;Param Name=&quot;Text&quot; Value=&quot;${PlayerName} picked up a key. The score is now ${Score}, HasKey is ${HasKey}, and visits is ${Global.Visits}.&quot;/&gt;
+        &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+      &lt;/Call&gt;
+      &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+      &lt;If VarRef=&quot;Nickname&quot; Op=&quot;!IsDefined&quot;&gt;
+        &lt;Then&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Nickname holds no value yet, so Flow can tell it has not been set.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Then&gt;
+      &lt;/If&gt;
+      &lt;Set VarRef=&quot;Nickname&quot; Value=&quot;Captain&quot;/&gt;
+      &lt;If VarRef=&quot;Nickname&quot; Op=&quot;IsDefined&quot;&gt;
+        &lt;Then&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Now Nickname is ${Nickname}, and Flow can tell it holds a value.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Then&gt;
+      &lt;/If&gt;
+    &lt;/Task&gt;
+  &lt;/Local&gt;
+&lt;/Flow&gt;</code></pre>
+<h2>Declaring a variable</h2>
+<p>A variable is declared with a <code>&lt;V&gt;</code> element. Read
+<code>&lt;V Name="Score" Type="Int32" Default="0"/&gt;</code> as: "there
+is a variable named Score, it holds a whole number, and it starts at 0."
+You choose the name, because the name is how every later step refers to
+the value. The type says what kind of value the variable may hold, and
+Flow checks it: a variable declared <code>Int32</code> refuses words, so a
+mistake is caught instead of quietly spreading. The common types in this
+lesson are <code>String</code> for words, <code>Int32</code> for whole
+numbers, and <code>Bool</code> for true or false. There are more number
+types with more room, and the reference lists them all; a score does not
+need them.</p>
+<p><code>Default</code> is the starting value, the value the variable
+holds before any step runs. You write it because you know how your game
+begins: the score starts at 0, the player does not have the key yet, so
+<code>HasKey</code> starts <code>false</code>. Notice
+<code>Nickname</code>: it has no <code>Default</code> at all, which means
+it holds no value yet. That is a real state in Flow, different from empty
+words, and the end of this lesson shows how Flow tells the difference.</p>
+<h2>Local and Global</h2>
+<p>Where you declare a variable decides how long it lives.
+<code>PlayerName</code>, <code>Score</code>, <code>HasKey</code>, and
+<code>Nickname</code> are declared inside <code>&lt;Local&gt;</code>, so
+they belong to this level and live while it is loaded.
+<code>Visits</code> is declared inside <code>&lt;Global&gt;</code>, so it
+belongs to the whole game and is still there when another level loads.
+Choose Local for things about this place, and Global for things about the
+game as a whole.</p>
+<p>A Global variable is read and written with its full name,
+<code>Global.Visits</code>, so anyone reading the file can see at a glance
+that this value outlives the level. A Local variable is just its name,
+<code>Score</code>. That one word of difference is deliberate: reaching
+outside the level should look like reaching outside the level.</p>
+<h2>Reading a value back</h2>
+<p>Inside a value, <code>${Score}</code> means "the value Score holds
+right now." The first message uses it three times:
+<code>"Hello, ${PlayerName}. Your score is ${Score}, and this game
+has been visited ${Global.Visits} times."</code> Flow fills in each
+variable before the player sees the message, so the player reads
+"Hello, River. Your score is 0, and this game has been visited 0 times."
+You write the sentence once, and Flow keeps the numbers in it true. That
+is the saving: the message never has to be rewritten when the score
+changes, because it was never a fixed sentence.</p>
+<h2>Changing a value</h2>
+<p><code>&lt;Set&gt;</code> changes what a variable holds.
+<code>&lt;Set VarRef="Score" Value="${Score} + 10"/&gt;</code> reads
+the current score, adds ten, and stores the result back in Score.
+<code>VarRef</code> names the variable being changed, and
+<code>Value</code> is what it becomes; the value may be a plain literal,
+as in <code>&lt;Set VarRef="HasKey" Value="true"/&gt;</code>, or it may be
+worked out from other variables, as the score is. The second message then
+reads the new values back, and the player sees the score at 10, HasKey
+true, and visits at 1. Nothing in the message text changed. The variables
+changed, and the message followed.</p>
+<h2>Holding no value yet</h2>
+<p>The last part answers a question every game asks: has this been set
+yet? <code>Nickname</code> was declared with no starting value, so
+<code>&lt;If VarRef="Nickname" Op="!IsDefined"&gt;</code> is true, and
+Flow shows the "no value yet" message. Then
+<code>&lt;Set VarRef="Nickname" Value="Captain"/&gt;</code> gives it a
+value, <code>Op="IsDefined"</code> is true, and the last message uses the
+nickname. Read <code>IsDefined</code> as "holds a value" and
+<code>!IsDefined</code> as "holds no value yet." This lesson borrows
+<code>&lt;If&gt;</code> for just this one test; Lesson 3 teaches If
+properly, including comparing numbers and words.</p>
+<h2>Running it</h2>
+<p>Open the companion project's Lesson 2 scene and press Play. Four
+messages appear, one at a time, each with an ACK button: the greeting with
+score 0 and visits 0, the key message with score 10 and visits 1, the
+"no value yet" message, and the nickname message. Press ACK after each
+one. Stop Play, change <code>Default="River"</code> to your own name in
+<code>Lesson02-Flow.xml</code>, save, and press Play again: every message
+now uses your name, because the messages read the variable instead of
+carrying the name themselves.</p>
+<div class="try"><p><strong>Try this:</strong> change the score step to
+<code>Value="${Score} + 25"</code> and run it again. The second message
+shows 25. Then give <code>Nickname</code> a starting value,
+<code>Default="Captain"</code>, and run it once more: the "no value yet"
+message no longer appears, because Nickname now holds a value from the
+start.</p></div>
+<h2>What you have learned</h2>
+<p>A <code>&lt;V&gt;</code> element declares a variable with a name, a
+type, and usually a starting value. Local variables belong to this level;
+Global variables belong to the whole game and are written
+<code>Global.Name</code>. <code>${Name}</code> inside a value reads what
+the variable holds right now, and <code>&lt;Set&gt;</code> changes it. A
+variable with no starting value holds no value yet, and
+<code>IsDefined</code> tells whether it holds one. Your Flow can now
+remember, and everything after this lesson builds on that.</p>
+<p>Next, Lesson 3 teaches Flow to decide: If, so the message, or the
+whole path, changes depending on what your variables hold.</p>
+<h2>Going deeper</h2>
+<ul>
+<li>Reference: <a href="#">V</a>, <a href="#">Set</a>,
+<a href="#">Global</a>, <a href="#">Local</a>, <a href="#">If</a>,
+<a href="#">Flow.UI.Ask</a> (reference pages coming).</li>
+<li>Advanced example: a score that survives between levels, built from
+Global variables (coming).</li>
+</ul>
+<nav class="prevnext"><span><a href="lesson-01.html">← Lesson 1</a></span>
+<span class="coming">Lesson 3: Making decisions: If (coming)</span></nav>
+</main>
+</body>
+</html>
