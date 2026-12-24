@@ -41,15 +41,18 @@ the story of what happens.</p>
   editing a message in a text editor is all these lessons ask of you.
 --&gt;
 &lt;Flow&gt;
+
   &lt;!-- FlowEditor: open Libraries and files, and turn on UI,
        &quot;Show messages and text, and ask questions&quot;. The short name
        under it stays UI. That one switch writes this Require line. --&gt;
   &lt;Require Library=&quot;Flow.UI&quot; As=&quot;UI&quot;/&gt;
   &lt;Local&gt;
+
     &lt;!-- FlowEditor: open Tasks, choose &quot;+ Add a Task&quot;, and name it
          Welcome. Leave &quot;Starts by itself&quot; on, and leave Where set
          to &quot;This level (Local)&quot;. --&gt;
     &lt;Task Name=&quot;Welcome&quot; AutoStart=&quot;true&quot;&gt;
+
       &lt;!-- FlowEditor: under Steps, choose &quot;+ Add a step&quot;, then
            &quot;Ask with buttons&quot; from the UI library. Fill in Text with
            the message and Buttons with ACK. --&gt;
@@ -57,15 +60,18 @@ the story of what happens.</p>
         &lt;Param Name=&quot;Text&quot; Value=&quot;Welcome to Flow. This message came from a Flow file, not from engine code.&quot;/&gt;
         &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
       &lt;/Call&gt;
+
       &lt;!-- FlowEditor: &quot;+ Add a step&quot;, then &quot;Wait for something to
            happen&quot;, and choose &quot;A message box closes&quot;. --&gt;
       &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+
       &lt;!-- FlowEditor: add another &quot;Ask with buttons&quot; step the same
            way, with the second message as its Text. --&gt;
       &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
         &lt;Param Name=&quot;Text&quot; Value=&quot;Flow heard your answer. You just ran your first Task.&quot;/&gt;
         &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
       &lt;/Call&gt;
+
       &lt;!-- FlowEditor: add another &quot;Wait for something to happen&quot;
            step, again choosing &quot;A message box closes&quot;. --&gt;
       &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
