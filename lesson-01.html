@@ -74,17 +74,22 @@ the story of what happens.</p>
       &lt;!-- FlowEditor, step by step, to make this Ask step:
            1. Choose Tasks in the left menu.
            2. Choose Welcome in the list of Tasks, so the Welcome Task
-              is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the UI group and choose
-              "Ask with buttons" in that group.
-           5. The new step shows a Text box, and the Text box starts
-              blank. Click in the Text box and type this message
-              exactly: Welcome to Flow. This message came from a Flow
-              file, not from engine code.
-           6. Choose the "+ buttons" button on the same step. A Buttons
-              box appears, and it starts with OK in it.
-           7. Select the OK in the Buttons box and type ACK over it, so
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Ask with
+              buttons.
+           5. Choose the item that says "Ask with buttons".
+           6. The new step appears at the end of the list. It starts
+              with the word UI and a button that says "ask with
+              buttons". Under it is a row that says Text, with an empty
+              box after the word Text. Click in that empty box and type
+              this message exactly: Welcome to Flow. This message came
+              from a Flow file, not from engine code.
+           7. Under the Text row, choose the "+ buttons" button. A row
+              that says Buttons appears, with OK already in its box.
+           8. Select the OK in the Buttons box and type ACK over it, so
               the Buttons box says ACK and nothing else. --&gt;
       &lt;Call CallableRef="UI.Ask"&gt;
         &lt;Param Name="Text" Value="Welcome to Flow. This message came from a Flow file, not from engine code."/&gt;
@@ -94,30 +99,41 @@ the story of what happens.</p>
       &lt;!-- FlowEditor, step by step, to make this Wait step:
            1. Choose Tasks in the left menu.
            2. Choose Welcome in the list of Tasks, so the Welcome Task
-              is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Wait group and choose
-              "Wait for something to happen" in that group.
-           5. The new step says "Wait until" and then shows a "choose
-              an Event" chip. Choose that "choose an Event" chip.
-           6. A "Wait for what to happen?" list opens. Choose "A
-              message box closes" in that list. --&gt;
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Wait for
+              something to happen.
+           5. Choose the item that says "Wait for something to happen".
+           6. The new step appears at the end of the list. It says "Wait
+              until" and then a button that says "choose an Event".
+              Choose that "choose an Event" button.
+           7. A panel titled "Wait for what to happen?" opens, with a
+              "Find…" box at the top. Click in the "Find…" box and type
+              message box closes.
+           8. Choose the item that says "A message box closes". --&gt;
       &lt;Wait EventRef="UI.Answered"/&gt;
 
       &lt;!-- FlowEditor, step by step, to make this Ask step:
            1. Choose Tasks in the left menu.
            2. Choose Welcome in the list of Tasks, so the Welcome Task
-              is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the UI group and choose
-              "Ask with buttons" in that group.
-           5. The new step shows a Text box, and the Text box starts
-              blank. Click in the Text box and type this message
-              exactly: Flow heard your answer. You just ran your first
-              Task.
-           6. Choose the "+ buttons" button on the same step. A Buttons
-              box appears, and it starts with OK in it.
-           7. Select the OK in the Buttons box and type ACK over it, so
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Ask with
+              buttons.
+           5. Choose the item that says "Ask with buttons".
+           6. The new step appears at the end of the list. It starts
+              with the word UI and a button that says "ask with
+              buttons". Under it is a row that says Text, with an empty
+              box after the word Text. Click in that empty box and type
+              this message exactly: Flow heard your answer. You just ran
+              your first Task.
+           7. Under the Text row, choose the "+ buttons" button. A row
+              that says Buttons appears, with OK already in its box.
+           8. Select the OK in the Buttons box and type ACK over it, so
               the Buttons box says ACK and nothing else. --&gt;
       &lt;Call CallableRef="UI.Ask"&gt;
         &lt;Param Name="Text" Value="Flow heard your answer. You just ran your first Task."/&gt;
@@ -127,14 +143,20 @@ the story of what happens.</p>
       &lt;!-- FlowEditor, step by step, to make this Wait step:
            1. Choose Tasks in the left menu.
            2. Choose Welcome in the list of Tasks, so the Welcome Task
-              is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Wait group and choose
-              "Wait for something to happen" in that group.
-           5. The new step says "Wait until" and then shows a "choose
-              an Event" chip. Choose that "choose an Event" chip.
-           6. A "Wait for what to happen?" list opens. Choose "A
-              message box closes" in that list. --&gt;
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Wait for
+              something to happen.
+           5. Choose the item that says "Wait for something to happen".
+           6. The new step appears at the end of the list. It says "Wait
+              until" and then a button that says "choose an Event".
+              Choose that "choose an Event" button.
+           7. A panel titled "Wait for what to happen?" opens, with a
+              "Find…" box at the top. Click in the "Find…" box and type
+              message box closes.
+           8. Choose the item that says "A message box closes". --&gt;
       &lt;Wait EventRef="UI.Answered"/&gt;
     &lt;/Task&gt;
   &lt;/Local&gt;
