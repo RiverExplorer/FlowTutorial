@@ -25,30 +25,83 @@ it is the step that turns a fixed message into game logic.</p>
 <p>Here is the complete Flow file for this lesson. It is also in the
 repository as <code>examples/lesson-02/Lesson02-Flow.xml</code>, identical
 to what you see here.</p>
-<pre><code>&lt;Flow&gt;
+<p>The comments in the file are there so the XML does not look like
+something you must type by hand. Each comment says what you would do in
+FlowEditor, the visual editor from Lesson 0, to create that part: which
+page to open, which button to choose, and what to fill in. Lesson 10
+teaches FlowEditor properly. For now, read the comments as a promise
+that there is a button behind every line, and read the XML itself as
+the story of what happens.</p>
+<pre><code>&lt;!--
+  Lesson 2: Variables: remembering things.
+
+  You do not have to type this XML by hand. FlowEditor is a visual
+  editor for Flow files, and the comments in this file say what you
+  would do in FlowEditor to create each part. Lesson 10 teaches
+  FlowEditor properly. Until then, reading the XML is enough, and
+  editing a value in a text editor is all these lessons ask of you.
+--&gt;
+&lt;Flow&gt;
+  &lt;!-- FlowEditor: open Libraries and files, and turn on UI,
+       &quot;Show messages and text, and ask questions&quot;. The short name
+       under it stays UI. That one switch writes this Require line. --&gt;
   &lt;Require Library=&quot;Flow.UI&quot; As=&quot;UI&quot;/&gt;
   &lt;Global&gt;
+    &lt;!-- FlowEditor: open Variables, choose &quot;+ Add a variable&quot;, and
+         name it Visits. Set &quot;Kind of value&quot; to Int32 and &quot;Starts
+         as&quot; to 0, then set Where to &quot;Whole game (Global)&quot;. Where
+         is what puts it in this Global part, and steps then use
+         its full name, Global.Visits. --&gt;
     &lt;V Name=&quot;Visits&quot; Type=&quot;Int32&quot; Default=&quot;0&quot;/&gt;
   &lt;/Global&gt;
   &lt;Local&gt;
+    &lt;!-- FlowEditor: add the next four variables the same way, with
+         Where left at &quot;This level (Local)&quot;: PlayerName as String
+         starting as River, Score as Int32 starting as 0, and
+         HasKey as Bool starting as false. Nickname is a String
+         with no starting value at all, which is how Flow knows it
+         has not been set yet. --&gt;
     &lt;V Name=&quot;PlayerName&quot; Type=&quot;String&quot; Default=&quot;River&quot;/&gt;
     &lt;V Name=&quot;Score&quot; Type=&quot;Int32&quot; Default=&quot;0&quot;/&gt;
     &lt;V Name=&quot;HasKey&quot; Type=&quot;Bool&quot; Default=&quot;false&quot;/&gt;
     &lt;V Name=&quot;Nickname&quot; Type=&quot;String&quot;/&gt;
+    &lt;!-- FlowEditor: open Tasks, choose &quot;+ Add a Task&quot;, and name it
+         Remember. Leave &quot;Starts by itself&quot; on, and leave Where set
+         to &quot;This level (Local)&quot;. --&gt;
     &lt;Task Name=&quot;Remember&quot; AutoStart=&quot;true&quot;&gt;
+      &lt;!-- FlowEditor: under Steps, choose &quot;+ Add a step&quot;, then
+           &quot;Ask with buttons&quot; from the UI library. Type the Text
+           exactly as shown: the ${...} parts are where Flow fills
+           in each variable&#x27;s current value. Set Buttons to ACK. --&gt;
       &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
         &lt;Param Name=&quot;Text&quot; Value=&quot;Hello, ${PlayerName}. Your score is ${Score}, and this game has been visited ${Global.Visits} times.&quot;/&gt;
         &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
       &lt;/Call&gt;
+      &lt;!-- FlowEditor: &quot;+ Add a step&quot;, then &quot;Wait for something to
+           happen&quot;, and choose &quot;A message box closes&quot;. --&gt;
       &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+      &lt;!-- FlowEditor: add three &quot;Set a value&quot; steps. Each one asks
+           which variable to set, then takes the new value: Score
+           becomes ${Score} + 10, Global.Visits becomes
+           ${Global.Visits} + 1, and HasKey becomes true. --&gt;
       &lt;Set VarRef=&quot;Score&quot; Value=&quot;${Score} + 10&quot;/&gt;
       &lt;Set VarRef=&quot;Global.Visits&quot; Value=&quot;${Global.Visits} + 1&quot;/&gt;
       &lt;Set VarRef=&quot;HasKey&quot; Value=&quot;true&quot;/&gt;
+      &lt;!-- FlowEditor: add another &quot;Ask with buttons&quot; step and
+           another &quot;Wait for something to happen&quot; step, as before.
+           The message text is unchanged in shape; the variables
+           inside it now hold their new values. --&gt;
       &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
         &lt;Param Name=&quot;Text&quot; Value=&quot;${PlayerName} picked up a key. The score is now ${Score}, HasKey is ${HasKey}, and visits is ${Global.Visits}.&quot;/&gt;
         &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
       &lt;/Call&gt;
       &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+      &lt;!-- FlowEditor: &quot;+ Add a step&quot;, then &quot;If...&quot; under &quot;Decide
+           and repeat&quot;. Set its test to Nickname with
+           !IsDefined, meaning Nickname holds no value yet. The
+           Ask and Wait steps inside Then are added inside the If,
+           the same way as the steps above. Lesson 3 teaches If
+           properly. --&gt;
       &lt;If VarRef=&quot;Nickname&quot; Op=&quot;!IsDefined&quot;&gt;
         &lt;Then&gt;
           &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
@@ -58,7 +111,12 @@ to what you see here.</p>
           &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
         &lt;/Then&gt;
       &lt;/If&gt;
+      &lt;!-- FlowEditor: add a &quot;Set a value&quot; step that sets Nickname
+           to Captain. --&gt;
       &lt;Set VarRef=&quot;Nickname&quot; Value=&quot;Captain&quot;/&gt;
+      &lt;!-- FlowEditor: add another &quot;If...&quot; step, this time testing
+           Nickname with IsDefined, meaning it now holds a value,
+           with its Ask and Wait steps inside Then. --&gt;
       &lt;If VarRef=&quot;Nickname&quot; Op=&quot;IsDefined&quot;&gt;
         &lt;Then&gt;
           &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
