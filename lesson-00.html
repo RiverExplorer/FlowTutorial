@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0: What Flow is — Learning Flow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+<span class="title">Learning Flow</span>
+<a href="index.html">Beginner lessons</a>
+<a href="#">Advanced examples (coming)</a>
+<a href="#">Reference A–Z (coming)</a>
+</header>
+<main>
+
+<h1>Lesson 0: What Flow is, and what you will build</h1>
+<p>Every game has two kinds of work in it. One kind is the world itself:
+the room, the chair, the keypad on the wall, the sound of a beep. The game
+engine — Unity in these lessons — is good at that work, and you will set
+the world up in the engine the way you already know.</p>
+<p>The other kind of work is what happens: when the player enters, show a
+message; when they press the power button, bring the room to life; when
+they type the right code on the keypad, open the way onward. That is game
+logic, and logic changes constantly while you build a game. Flow is where
+that logic lives. You write it as an XML file, the game loads the file when
+it runs, and the steps in the file happen in the world the engine built.</p>
+<h2>Why write logic this way?</h2>
+<p>The first reason is time. When logic lives in engine code, every change
+means editing code, recompiling, and restarting. When logic lives in a
+Flow file, you edit the file and run again. In Lesson 1 you will change a
+message and see the change with no compile step at all, and that small
+moment is the whole point: the loop between an idea and seeing it work
+gets short, and a short loop makes building a game happier.</p>
+<p>The second reason is that a Flow file reads like the story it tells. A
+scene's logic sits in one place, in order, in plain names you chose. When
+you come back to it in a month, or when someone else reads it, the file
+explains itself in a way scattered code rarely does.</p>
+<p>The third reason is reach. The same Flow file runs wherever the game
+runs — on a PC with a mouse, in PC-VR, and on an Oculus headset — because
+Flow asks the game to show a message or play a sound, and the game knows
+how to do that on each device. You write the logic once.</p>
+<h2>What you will build</h2>
+<p>Across these twelve lessons you will build one small room, piece by
+piece. It greets the player with a message. It remembers things in
+variables and makes decisions with them. It waits for the player to press
+buttons instead of checking over and over. It plays sounds, finds objects
+in the scene by name, and runs a keypad that takes a code with a beep for
+every digit. At the end it remembers the player between runs, so a
+returning player is greeted differently from a new one. None of the pieces
+is large; each lesson adds one, and the room grows.</p>
+<h2>The companion project</h2>
+<p>The lessons come with a companion Unity project and a repository of the
+example Flow files. The project has one scene per lesson, so you open the
+scene for the lesson you are on and follow along, plus a clean starting
+scene you can use for your own game when you are ready. The Flow file shown
+on each lesson page is exactly the file in the repository, byte for byte,
+so what you read is what runs.</p>
+<div class="note"><p><strong>For now:</strong> the companion project and
+repository are being prepared alongside these pages. The steps in each
+lesson are written the way they will read when the project is published,
+so you can judge the lessons themselves. Lesson 1's Flow file is included
+with this sample so you can read the real thing.</p></div>
+<h2>How each lesson works</h2>
+<p>Each lesson teaches one idea, shows the Flow that uses it, and explains
+every value in plain words: who creates it, and why it is there. Each
+lesson ends with a small "Try this" change to make yourself, because
+changing a working thing is the fastest way to understand it. Links marked
+as reference or advanced examples lead to the other two series; in this
+sample those pages are marked as coming.</p>
+<nav class="prevnext"><span><a href="index.html">All lessons</a></span>
+<span><a href="lesson-01.html">Lesson 1: Your first Task →</a></span></nav>
+</main>
+</body>
+</html>

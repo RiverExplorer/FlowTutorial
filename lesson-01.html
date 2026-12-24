@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: Your first Task — Learning Flow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+<span class="title">Learning Flow</span>
+<a href="index.html">Beginner lessons</a>
+<a href="#">Advanced examples (coming)</a>
+<a href="#">Reference A–Z (coming)</a>
+</header>
+<main>
+
+<h1>Lesson 1: Your first Task</h1>
+<p>In this lesson you will run your first piece of Flow. A message will
+appear for the player, the player will press its ACK button, and a second
+message will answer. That is all — and it is enough, because everything
+Flow ever does is built from steps like these, run in order.</p>
+<h2>The whole file</h2>
+<p>Here is the complete Flow file for this lesson. It is also in the
+repository as <code>examples/lesson-01/Lesson01-Flow.xml</code>, identical
+to what you see here.</p>
+<pre><code>&lt;Flow&gt;
+  &lt;Require Library=&quot;Flow.UI&quot; As=&quot;UI&quot;/&gt;
+  &lt;Local&gt;
+    &lt;Task Name=&quot;Welcome&quot; AutoStart=&quot;true&quot;&gt;
+      &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+        &lt;Param Name=&quot;Text&quot; Value=&quot;Welcome to Flow. This message came from a Flow file, not from engine code.&quot;/&gt;
+        &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+      &lt;/Call&gt;
+      &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+      &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+        &lt;Param Name=&quot;Text&quot; Value=&quot;Flow heard your answer. You just ran your first Task.&quot;/&gt;
+        &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+      &lt;/Call&gt;
+      &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+    &lt;/Task&gt;
+  &lt;/Local&gt;
+&lt;/Flow&gt;</code></pre>
+<h2>Reading it, line by line</h2>
+<p><code>&lt;Flow&gt;</code> opens the file. Everything Flow runs lives
+inside it, and the closing <code>&lt;/Flow&gt;</code> at the bottom ends
+it. You create this element once per file; it is simply the container.</p>
+<p><code>&lt;Require Library="Flow.UI" As="UI"/&gt;</code> tells Flow that
+this file uses the user-interface library, and that inside this file you
+will call it <code>UI</code> for short. You write this line because the
+message you are about to show belongs to that library, and Flow should
+refuse to load a file that uses a library it was not told about, rather
+than fail quietly later. The short name is yours to choose; <code>UI</code>
+is the obvious one.</p>
+<p><code>&lt;Local&gt;</code> is the part of the file that belongs to this
+level or scene. Things declared inside it live while this level is loaded.
+Its partner, <code>&lt;Global&gt;</code>, holds things that live for the
+whole game, and you will meet it in Lesson 2. For a first message,
+Local is the right home.</p>
+<p><code>&lt;Task Name="Welcome" AutoStart="true"&gt;</code> declares a
+Task named <code>Welcome</code>. A Task is a named list of steps that runs
+on its own. <code>AutoStart="true"</code> is the important part here: it
+means "start this Task when the file loads," so nobody has to press
+anything in engine code to begin. You choose the name; <code>Welcome</code>
+says what the Task is for.</p>
+<p>Inside the Task, the steps run in order, top to bottom. The first step
+is a <code>Call</code> to <code>UI.Ask</code>, which means "ask the player
+something." It carries two values, called Params. <code>Text</code> is the
+message the player sees; you write those words, and they are the whole
+reason this step exists. <code>Buttons</code> names the buttons under the
+message, as a comma-separated list; here there is one button, named
+<code>ACK</code>, because the player only needs to say "I saw it." If you
+leave <code>Buttons</code> out entirely, Flow shows a single
+<code>OK</code> button for you.</p>
+<p>The next step, <code>&lt;Wait EventRef="UI.Answered"/&gt;</code>, pauses
+this Task until the player answers. Showing a message does not block Flow;
+the Call returns at once, and the Wait is how your Task says "do not go on
+until the player has pressed the button." Waiting like this — for as long
+as it takes, without checking over and over — is the idea that makes Flow
+feel different from ordinary code, and Lesson 5 teaches it properly. For
+today, read it as "wait here for the answer."</p>
+<p>After the Wait, the Task asks a second question with the same shape,
+and waits again. When the player presses the second ACK, the Task has no
+more steps, so it ends. Nothing else in the file runs, and the scene simply
+stays as it is.</p>
+<h2>Running it</h2>
+<p>Open the companion project's Lesson 1 scene and press Play. The first
+message appears. Press ACK with the mouse, and the second message answers.
+Press ACK again, and you are done. In a headset the same buttons are
+pressed with the controller ray or a poke, because the game, not Flow,
+knows how each device presses a button.</p>
+<p>Now the part that matters. Stop Play, open
+<code>Lesson01-Flow.xml</code> in any text editor, change the first
+message to words of your own, save, and press Play again. Your words
+appear. There was no compile step and no rebuild; you edited the logic and
+ran it. That short loop is what Flow is for, and every later lesson keeps
+it.</p>
+<div class="try"><p><strong>Try this:</strong> change
+<code>Buttons</code> on the first Ask to <code>"Yes,No"</code> and run it
+again. Two buttons appear. Either one ends the Wait and the second message
+still shows, because this lesson does not yet look at which button was
+pressed. Lesson 5 shows how Flow reads the answer, and Lesson 3 shows how
+it decides differently for Yes and No.</p></div>
+<h2>What you have learned</h2>
+<p>A Flow file is a container. A Require line names the libraries the file
+uses. Local holds what belongs to this level. A Task is a named list of
+steps, AutoStart begins it when the file loads, and the steps run in
+order. UI.Ask shows a message with buttons, and a Wait pauses the Task
+until the player answers. That is a complete, working piece of game logic,
+and you wrote it as readable text.</p>
+<p>Next, Lesson 2 gives your Flow a memory: variables that remember things
+while the level runs, and Global variables that remember for the whole
+game.</p>
+<h2>Going deeper</h2>
+<ul>
+<li>Reference: <a href="#">Flow</a>, <a href="#">Require</a>,
+<a href="#">Local</a>, <a href="#">Task</a>, <a href="#">Call</a>,
+<a href="#">Wait</a>, <a href="#">Flow.UI.Ask</a>,
+<a href="#">Flow.UI.Answered</a> (reference pages coming).</li>
+<li>Advanced example: a conversation with choices, built from Ask and
+Wait (coming).</li>
+</ul>
+<nav class="prevnext"><span><a href="lesson-00.html">← Lesson 0</a></span>
+<span class="coming">Lesson 2: Variables (coming)</span></nav>
+</main>
+</body>
+</html>
