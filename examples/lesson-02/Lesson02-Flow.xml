@@ -9,74 +9,100 @@
 -->
 <Flow>
 
-  <!-- FlowEditor: open Libraries and files, and turn on UI,
-       "Show messages and text, and ask questions". The short name
-       under it stays UI. That one switch writes this Require line. -->
+  <!-- FlowEditor: choose Libraries in the left menu. Under the
+       Libraries heading, turn on the UI switch, "Show messages
+       and text, and ask questions". A short name box appears
+       under it, and it starts blank: type UI in that box. The
+       switch and the short name together write this Require
+       line. -->
   <Require Library="Flow.UI" As="UI"/>
   <Global>
 
-    <!-- FlowEditor: open Variables, choose "+ Add a variable", and
-         name it Visits. Set "Kind of value" to Int32 and "Starts
-         as" to 0, then set Where to "Whole game (Global)". Where
-         is what puts it in this Global part, and steps then use
-         its full name, Global.Visits. -->
+    <!-- FlowEditor: choose Variables in the left menu, then
+         "+ Add a variable". It starts as a Whole number (Int32)
+         that Starts as 0, which is what Visits needs, so only
+         the name and Where change: type Visits over the name,
+         and set Where to "Whole game (Global)". Where is what
+         puts it in this Global part, and steps then use its
+         full name, Global.Visits. FlowEditor also writes
+         Sync="NoSync" on variables it adds; this file leaves
+         that out, and the meaning is the same. -->
     <V Name="Visits" Type="Int32" Default="0"/>
   </Global>
   <Local>
 
-    <!-- FlowEditor: add the next four variables the same way, with
-         Where left at "This level (Local)": PlayerName as String
-         starting as River, Score as Int32 starting as 0, and
-         HasKey as Bool starting as false. Nickname is a String
-         with no starting value at all, which is how Flow knows it
-         has not been set yet. -->
+    <!-- FlowEditor: add the next four variables the same way,
+         checking Where says "This level (Local)" on each one; a
+         new variable starts in the same place as the one before
+         it, so the first of these starts in Whole game. For
+         PlayerName, set "Kind of value" to Text (String) and
+         replace Starts as 0 with River. Score is already a
+         Whole number (Int32) starting as 0. For HasKey, set
+         "Kind of value" to Yes or no (Bool), then open Starts
+         as and choose No. Nickname is Text (String) with no
+         starting value at all, which is how Flow knows it has
+         not been set yet. FlowEditor cannot make that last one
+         from its Starts as box: clearing the box writes an
+         empty starting value, Default="", which counts as set.
+         Until FlowEditor can leave the starting value off, this
+         one line is typed by hand, as it is here. -->
     <V Name="PlayerName" Type="String" Default="River"/>
     <V Name="Score" Type="Int32" Default="0"/>
     <V Name="HasKey" Type="Bool" Default="false"/>
     <V Name="Nickname" Type="String"/>
 
-    <!-- FlowEditor: open Tasks, choose "+ Add a Task", and name it
-         Remember. Leave "Starts by itself" on, and leave Where set
-         to "This level (Local)". -->
+    <!-- FlowEditor: choose Tasks in the left menu, then
+         "+ Add a Task". The name box starts as NewTask, already
+         selected: type Remember over it. "Starts by itself" is
+         already on. Check Where says "This level (Local)". -->
     <Task Name="Remember" AutoStart="true">
 
-      <!-- FlowEditor: under Steps, choose "+ Add a step", then
-           "Ask with buttons" from the UI library. Type the Text
-           exactly as shown: the ${...} parts are where Flow fills
-           in each variable's current value. Set Buttons to ACK. -->
+      <!-- FlowEditor: under the Steps heading, choose
+           "+ Add a step", then "Ask with buttons" in the UI
+           group. Its Text box starts blank: type the message
+           exactly as shown, where the ${...} parts are where
+           Flow fills in each variable's current value. Choose
+           "+ buttons" and change Buttons from OK to ACK. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="Hello, ${PlayerName}. Your score is ${Score}, and this game has been visited ${Global.Visits} times."/>
         <Param Name="Buttons" Value="ACK"/>
       </Call>
 
-      <!-- FlowEditor: "+ Add a step", then "Wait for something to
-           happen", and choose "A message box closes". -->
+      <!-- FlowEditor: "+ Add a step", then "Wait for something
+           to happen". The new step says "Wait until" with a
+           "choose an Event" chip: choose that chip, then choose
+           "A message box closes" in the "Wait for what to
+           happen?" list. -->
       <Wait EventRef="UI.Answered"/>
 
-      <!-- FlowEditor: add three "Set a value" steps. Each one asks
-           which variable to set, then takes the new value: Score
-           becomes ${Score} + 10, Global.Visits becomes
-           ${Global.Visits} + 1, and HasKey becomes true. -->
+      <!-- FlowEditor: add three "Set a value" steps from the
+           Change data group. Each one asks "Set which
+           variable?", then shows "Set ... to" with a value box:
+           Score to ${Score} + 10, Global.Visits to
+           ${Global.Visits} + 1, and HasKey to true. -->
       <Set VarRef="Score" Value="${Score} + 10"/>
       <Set VarRef="Global.Visits" Value="${Global.Visits} + 1"/>
       <Set VarRef="HasKey" Value="true"/>
 
       <!-- FlowEditor: add another "Ask with buttons" step and
-           another "Wait for something to happen" step, as before.
-           The message text is unchanged in shape; the variables
-           inside it now hold their new values. -->
+           another "Wait for something to happen" step, as
+           before, with Buttons changed from OK to ACK and
+           "A message box closes" chosen again. The message text
+           is unchanged in shape; the variables inside it now
+           hold their new values. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="${PlayerName} picked up a key. The score is now ${Score}, HasKey is ${HasKey}, and visits is ${Global.Visits}."/>
         <Param Name="Buttons" Value="ACK"/>
       </Call>
       <Wait EventRef="UI.Answered"/>
 
-      <!-- FlowEditor: "+ Add a step", then "If..." under "Decide
-           and repeat". Set its test to Nickname with
-           !IsDefined, meaning Nickname holds no value yet. The
-           Ask and Wait steps inside Then are added inside the If,
-           the same way as the steps above. Lesson 3 teaches If
-           properly. -->
+      <!-- FlowEditor: "+ Add a step", then "If..." in the
+           Decide and repeat group. It asks "Test which
+           variable?": choose Nickname, then change its test
+           from "is" to "has no value (!IsDefined)". The Ask and
+           Wait steps go inside the indented block under the If,
+           using that block's own "+ Add a step". Lesson 3
+           teaches If properly. -->
       <If VarRef="Nickname" Op="!IsDefined">
         <Then>
           <Call CallableRef="UI.Ask">
@@ -87,13 +113,14 @@
         </Then>
       </If>
 
-      <!-- FlowEditor: add a "Set a value" step that sets Nickname
-           to Captain. -->
+      <!-- FlowEditor: add a "Set a value" step from the Change
+           data group, choose Nickname, and set it to Captain. -->
       <Set VarRef="Nickname" Value="Captain"/>
 
-      <!-- FlowEditor: add another "If..." step, this time testing
-           Nickname with IsDefined, meaning it now holds a value,
-           with its Ask and Wait steps inside Then. -->
+      <!-- FlowEditor: add another "If..." step, choose
+           Nickname again, and change its test to "has a value
+           (IsDefined)", with its Ask and Wait steps inside the
+           indented block under it. -->
       <If VarRef="Nickname" Op="IsDefined">
         <Then>
           <Call CallableRef="UI.Ask">

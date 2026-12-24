@@ -9,38 +9,49 @@
 -->
 <Flow>
 
-  <!-- FlowEditor: open Libraries and files, and turn on UI,
-       "Show messages and text, and ask questions". The short name
-       under it stays UI. That one switch writes this Require line. -->
+  <!-- FlowEditor: choose Libraries in the left menu. Under the
+       Libraries heading, turn on the UI switch, "Show messages
+       and text, and ask questions". A short name box appears
+       under it, and it starts blank: type UI in that box. The
+       switch and the short name together write this Require
+       line. -->
   <Require Library="Flow.UI" As="UI"/>
   <Local>
 
-    <!-- FlowEditor: open Tasks, choose "+ Add a Task", and name it
-         Welcome. Leave "Starts by itself" on, and leave Where set
-         to "This level (Local)". -->
+    <!-- FlowEditor: choose Tasks in the left menu, then
+         "+ Add a Task". The name box starts as NewTask, already
+         selected: type Welcome over it. "Starts by itself" is
+         already on. Check Where says "This level (Local)". -->
     <Task Name="Welcome" AutoStart="true">
 
-      <!-- FlowEditor: under Steps, choose "+ Add a step", then
-           "Ask with buttons" from the UI library. Fill in Text with
-           the message and Buttons with ACK. -->
+      <!-- FlowEditor: under the Steps heading, choose
+           "+ Add a step", then "Ask with buttons" in the UI
+           group. Its Text box starts blank: type the message.
+           Choose "+ buttons" to add the Buttons value; it starts
+           as OK, so change it to ACK. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="Welcome to Flow. This message came from a Flow file, not from engine code."/>
         <Param Name="Buttons" Value="ACK"/>
       </Call>
 
-      <!-- FlowEditor: "+ Add a step", then "Wait for something to
-           happen", and choose "A message box closes". -->
+      <!-- FlowEditor: "+ Add a step", then "Wait for something
+           to happen". The new step says "Wait until" with a
+           "choose an Event" chip: choose that chip, then choose
+           "A message box closes" in the "Wait for what to
+           happen?" list. -->
       <Wait EventRef="UI.Answered"/>
 
-      <!-- FlowEditor: add another "Ask with buttons" step the same
-           way, with the second message as its Text. -->
+      <!-- FlowEditor: add another "Ask with buttons" step the
+           same way, with the second message in its Text box and
+           Buttons changed from OK to ACK. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="Flow heard your answer. You just ran your first Task."/>
         <Param Name="Buttons" Value="ACK"/>
       </Call>
 
-      <!-- FlowEditor: add another "Wait for something to happen"
-           step, again choosing "A message box closes". -->
+      <!-- FlowEditor: add another "Wait for something to
+           happen" step, again choosing "A message box closes"
+           from its "choose an Event" chip. -->
       <Wait EventRef="UI.Answered"/>
     </Task>
   </Local>
