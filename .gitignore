@@ -137,3 +137,9 @@ crashlytics-build.properties
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 *.zip
+unity/FlowTutorial/Library/
+unity/FlowTutorial/Temp/
+unity/FlowTutorial/Logs/
+unity/FlowTutorial/obj/
+unity/FlowTutorial/UserSettings/
+

@@ -1,0 +1,17 @@
+<Flow>
+  <Require Library="Flow.UI" As="UI"/>
+  <Local>
+    <Task Name="Welcome" AutoStart="true">
+      <Call CallableRef="UI.Ask">
+        <Param Name="Text" Value="Welcome to Flow. This message came from a Flow file, not from engine code."/>
+        <Param Name="Buttons" Value="ACK"/>
+      </Call>
+      <Wait EventRef="UI.Answered"/>
+      <Call CallableRef="UI.Ask">
+        <Param Name="Text" Value="Flow heard your answer. You just ran your first Task."/>
+        <Param Name="Buttons" Value="ACK"/>
+      </Call>
+      <Wait EventRef="UI.Answered"/>
+    </Task>
+  </Local>
+</Flow>

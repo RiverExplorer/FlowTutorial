@@ -1,0 +1,10 @@
+{
+  "name": "com.riverexplorer.flow",
+  "version": "0.1.0",
+  "displayName": "RiverExplorer Flow",
+  "description": "The Flow runtime for Unity: the UnitySupport host and the native RiverFlowControl plugins for Windows and Oculus. Game logic is written in Flow XML files the game loads at runtime.",
+  "unity": "6000.7",
+  "author": {
+    "name": "RiverExplorer"
+  }
+}
