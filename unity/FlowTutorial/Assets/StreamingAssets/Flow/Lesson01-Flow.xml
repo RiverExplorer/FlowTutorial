@@ -1,16 +1,107 @@
+<!--
+  Lesson 1: Your first Task.
+
+  You do not have to type this XML by hand. FlowEditor is a visual
+  editor for Flow files, and every FlowEditor comment in this file
+  is a numbered list of steps: do step 1, then step 2, and so on,
+  and you will have made the part of the file under that comment.
+  Lesson 10 teaches FlowEditor properly. Until then, reading the
+  XML is enough, and editing a message in a text editor is all
+  these lessons ask of you.
+-->
 <Flow>
+
+  <!-- FlowEditor, step by step, to make this Require line:
+       1. Choose Libraries in the left menu. The left menu entry is
+          called Libraries; there is no other page to open first.
+       2. Find the UI switch, the one described as "Show messages and
+          text, and ask questions", and turn that switch on.
+       3. A "short name" box appears under the UI switch. The short
+          name box starts blank; nothing is typed in it for you.
+       4. Click in the blank short name box and type UI. Type only
+          those two letters, with nothing before or after them.
+       Turning the switch on and typing the short name together write
+       the Require line below. -->
   <Require Library="Flow.UI" As="UI"/>
   <Local>
+
+    <!-- FlowEditor, step by step, to make the Welcome Task:
+         1. Choose Tasks in the left menu.
+         2. Choose "+ Add a Task".
+         3. The name box starts with NewTask in it, already selected.
+            Type Welcome over it, so the name box says Welcome and
+            nothing else.
+         4. Check the "Starts by itself" switch. It is already on for a
+            new Task; if it is off, turn it on.
+         5. Check Where. It must say "This level (Local)". If it says
+            anything else, choose Where, then choose "This level
+            (Local)" in the "Where should it be?" list. -->
     <Task Name="Welcome" AutoStart="true">
+
+      <!-- FlowEditor, step by step, to make this Ask step:
+           1. Choose Tasks in the left menu.
+           2. Choose Welcome in the list of Tasks, so the Welcome Task
+              is open and its Steps heading is showing.
+           3. Under the Steps heading, choose "+ Add a step".
+           4. In the "Add a step" list, find the UI group and choose
+              "Ask with buttons" in that group.
+           5. The new step shows a Text box, and the Text box starts
+              blank. Click in the Text box and type this message
+              exactly: Welcome to Flow. This message came from a Flow
+              file, not from engine code.
+           6. Choose the "+ buttons" button on the same step. A Buttons
+              box appears, and it starts with OK in it.
+           7. Select the OK in the Buttons box and type ACK over it, so
+              the Buttons box says ACK and nothing else. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="Welcome to Flow. This message came from a Flow file, not from engine code."/>
         <Param Name="Buttons" Value="ACK"/>
       </Call>
+
+      <!-- FlowEditor, step by step, to make this Wait step:
+           1. Choose Tasks in the left menu.
+           2. Choose Welcome in the list of Tasks, so the Welcome Task
+              is open and its Steps heading is showing.
+           3. Under the Steps heading, choose "+ Add a step".
+           4. In the "Add a step" list, find the Wait group and choose
+              "Wait for something to happen" in that group.
+           5. The new step says "Wait until" and then shows a "choose
+              an Event" chip. Choose that "choose an Event" chip.
+           6. A "Wait for what to happen?" list opens. Choose "A
+              message box closes" in that list. -->
       <Wait EventRef="UI.Answered"/>
+
+      <!-- FlowEditor, step by step, to make this Ask step:
+           1. Choose Tasks in the left menu.
+           2. Choose Welcome in the list of Tasks, so the Welcome Task
+              is open and its Steps heading is showing.
+           3. Under the Steps heading, choose "+ Add a step".
+           4. In the "Add a step" list, find the UI group and choose
+              "Ask with buttons" in that group.
+           5. The new step shows a Text box, and the Text box starts
+              blank. Click in the Text box and type this message
+              exactly: Flow heard your answer. You just ran your first
+              Task.
+           6. Choose the "+ buttons" button on the same step. A Buttons
+              box appears, and it starts with OK in it.
+           7. Select the OK in the Buttons box and type ACK over it, so
+              the Buttons box says ACK and nothing else. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="Flow heard your answer. You just ran your first Task."/>
         <Param Name="Buttons" Value="ACK"/>
       </Call>
+
+      <!-- FlowEditor, step by step, to make this Wait step:
+           1. Choose Tasks in the left menu.
+           2. Choose Welcome in the list of Tasks, so the Welcome Task
+              is open and its Steps heading is showing.
+           3. Under the Steps heading, choose "+ Add a step".
+           4. In the "Add a step" list, find the Wait group and choose
+              "Wait for something to happen" in that group.
+           5. The new step says "Wait until" and then shows a "choose
+              an Event" chip. Choose that "choose an Event" chip.
+           6. A "Wait for what to happen?" list opens. Choose "A
+              message box closes" in that list. -->
       <Wait EventRef="UI.Answered"/>
     </Task>
   </Local>
