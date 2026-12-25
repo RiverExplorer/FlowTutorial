@@ -1,27 +1,49 @@
-body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55;
-  color: #1c2430; background: #fdfcf8; margin: 0; }
+/* Colors are FlowEditor's own palette, so the tutorial and the editor
+   look like one product. Always dark, for the same reason FlowEditor
+   is: white screens tire the eyes in a VR headset. */
+:root {
+  color-scheme: dark;
+  --paper: #081c33; --card: #101e2c; --ink: #e8eef4; --soft: #a7b8c6;
+  --line: #2a4158; --edge: #5b7d9f; --field: #0b1826;
+  --head: #0d3a66; --head-end: #0a2f54; --head-soft: #cfe3f7;
+  --accent: #5ea8e8; --tint: #1a3350;
+  --check: #f0b95c; --data: #5cc7b8; --task: #8fc0fa;
+}
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto,
+  "Helvetica Neue", Arial, sans-serif; line-height: 1.55;
+  color: var(--ink); background: var(--paper); margin: 0; }
 main { max-width: 44em; margin: 0 auto; padding: 1.5em 1.2em 3em; }
-header.site { background: #14304d; color: #fff; padding: 0.9em 1.2em; }
-header.site a { color: #cfe4f7; text-decoration: none; margin-right: 1.2em; }
-header.site .title { font-size: 1.25em; font-weight: bold; color: #fff; }
+header.site { background: var(--head);
+  background: linear-gradient(90deg, var(--head), var(--head-end));
+  border-bottom: 1px solid var(--line); color: var(--ink);
+  padding: 0.9em 1.2em; }
+header.site a { color: var(--head-soft); text-decoration: none;
+  margin-right: 1.2em; }
+header.site a:hover { color: var(--accent); }
+header.site .title { font-size: 1.25em; font-weight: bold; color: var(--ink); }
 h1 { font-size: 1.9em; line-height: 1.2; }
-h2 { margin-top: 1.6em; color: #14304d; }
+h2 { margin-top: 1.6em; color: var(--task); }
 code { font-family: Consolas, Menlo, monospace; font-size: 0.92em;
-  background: #eef2f6; padding: 0.05em 0.3em; border-radius: 3px; }
-pre { background: #10222f; color: #e8f1f8; padding: 1em 1.1em;
-  border-radius: 6px; overflow-x: auto; line-height: 1.45; }
+  background: var(--tint); color: var(--head-soft);
+  padding: 0.05em 0.3em; border-radius: 3px; }
+pre { background: var(--field); color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 1em 1.1em; border-radius: 6px; overflow-x: auto;
+  line-height: 1.45; }
 pre code { background: none; color: inherit; padding: 0; }
-.note { background: #fff7e0; border-left: 4px solid #d9a400;
+.note { background: var(--card); border-left: 4px solid var(--check);
   padding: 0.7em 1em; margin: 1.2em 0; }
-.try { background: #eaf4ea; border-left: 4px solid #3d8b3d;
+.try { background: var(--card); border-left: 4px solid var(--data);
   padding: 0.7em 1em; margin: 1.2em 0; }
 ol.lessons li { margin: 0.45em 0; }
-.coming { color: #77808c; }
+.coming { color: var(--soft); }
 nav.prevnext { display: flex; justify-content: space-between;
-  margin-top: 2.5em; border-top: 1px solid #ccd4dd; padding-top: 1em; }
-a { color: #14508c; }
+  margin-top: 2.5em; border-top: 1px solid var(--line); padding-top: 1em; }
+a { color: var(--accent); }
+a:hover { color: var(--head-soft); }
 figure.shot { margin: 1.2em 0; }
 figure.shot img { max-width: 100%; height: auto; display: block;
-  border: 1px solid #ccd4dd; border-radius: 6px; background: #eef2f6; }
-figure.shot figcaption { font-size: 0.92em; color: #44505e;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); }
+figure.shot figcaption { font-size: 0.92em; color: var(--soft);
   margin-top: 0.4em; }
