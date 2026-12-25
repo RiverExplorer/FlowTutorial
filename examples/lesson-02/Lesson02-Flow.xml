@@ -128,35 +128,22 @@
          4. Choose "Kind of value". It starts as "Whole number
             (Int32)"; in the "What kind of value?" list, choose "Text
             (String)" instead.
-         5. Check Where. A new variable starts in the same place as the
+         5. Look at the "Starts as" box. It still shows 0. Select the 0
+            and delete it, so the "Starts as" box is empty and nothing
+            is typed in it. Nickname starts empty on purpose: no
+            nickname has been chosen yet.
+         6. Check Where. A new variable starts in the same place as the
             variable you made before it, and HasKey is in This level,
             so Where should already say "This level (Local)". If it
             says "Whole game (Global)" instead, choose Where, then
             choose "This level (Local)" in the "Where should it be?"
             list.
-         6. Do not touch the "Starts as" box. Nickname must have no
-            starting value at all, and the "Starts as" box cannot do
-            that: clearing the box writes an empty starting value,
-            Default="", and an empty starting value still counts as
-            set. The next steps take the starting value off the line
-            itself.
-         7. Choose XML in the left menu. The whole file is shown as
-            text.
-         8. Find the Nickname line. It looks like this, with a Default
-            part in it: <V Name="Nickname" Type="String" Default="0"
-            Sync="NoSync"/>
-         9. Delete the Default part of that line, the space before it
-            and Default="0" itself, and nothing else. If the line says
-            Default="" instead, delete the space before it and
-            Default="" itself, and nothing else.
-         10. Check the line now reads exactly: <V Name="Nickname"
-            Type="String"/> If your line still has Sync="NoSync" in it,
-            that is fine; leave it there.
-         Having no Default at all means Nickname starts holding
-         empty text. Empty text is still a value, so near the end
-         of the Task a Clear step leaves Nickname holding no value
-         at all, which is a different state, and Flow can tell the
-         two apart. -->
+         Clearing the "Starts as" box is what makes Nickname start
+         empty. FlowEditor writes that empty start as Default="" on
+         the line. This file leaves Default out altogether, and the
+         meaning is the same either way: Nickname starts holding
+         empty text, and near the end of the Task an IsEmpty test
+         asks whether it is still empty. -->
     <V Name="Nickname" Type="String"/>
 
     <!-- FlowEditor, step by step, to make the Remember Task:
@@ -322,26 +309,6 @@
            8. Choose the item that says "A message box closes". -->
       <Wait EventRef="UI.Answered"/>
 
-      <!-- FlowEditor, step by step, to make this Clear step:
-           1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember Task
-              is open.
-           3. Choose the "+ Add a step" button below the steps that are
-              already there.
-           4. A panel titled "Add a step" opens, with a "Find…" box at
-              the top. Click in the "Find…" box and type Clear a value.
-           5. Choose the item that says "Clear a value". Under it, FlowEditor
-              says "Leaves the variable with no value."
-           6. The new step appears at the end of the list. It says Clear
-              and then a button that says "choose a variable". Choose
-              that "choose a variable" button.
-           7. A panel titled "Clear which variable?" opens. Choose
-              Nickname in that panel.
-           8. The step now says Clear Nickname. When this step runs,
-              Nickname stops holding empty text and holds no value at
-              all, until a later step gives it one. -->
-      <Set VarRef="Nickname" Remove="true"/>
-
       <!-- FlowEditor, step by step, to make this If step:
            1. Choose Tasks in the left menu.
            2. Choose Remember in the list of Tasks, so the Remember Task
@@ -359,12 +326,12 @@
            8. The step now says If Nickname, and after Nickname there is
               a button that says "is". Choose that "is" button.
            9. A panel titled "How should it be tested?" opens. Choose
-              the item that says "has no value (!IsDefined)".
+              the item that says "is empty (IsEmpty)".
            10. Under the If step there is now an indented empty block
               with its own "+ Add a step" button in it. The next two
               comments are the two steps to add inside that indented
               block, in order. Lesson 3 teaches If properly. -->
-      <If VarRef="Nickname" Op="!IsDefined">
+      <If VarRef="Nickname" Op="IsEmpty">
         <Then>
 
           <!-- FlowEditor, step by step, to make this Ask step:
@@ -384,7 +351,7 @@
                   with the word UI and a button that says "ask with
                   buttons". Under it is a row that says Text, with an
                   empty box after the word Text. Click in that empty box
-                  and type this message exactly: Nickname holds no value
+                  and type this message exactly: Nickname is empty
                   yet, so Flow can tell it has not been set.
                7. Under the Text row, choose the "+ buttons" button. A
                   row that says Buttons appears, with OK already in its
@@ -392,7 +359,7 @@
                8. Select the OK in the Buttons box and type ACK over it,
                   so the Buttons box says ACK and nothing else. -->
           <Call CallableRef="UI.Ask">
-            <Param Name="Text" Value="Nickname holds no value yet, so Flow can tell it has not been set."/>
+            <Param Name="Text" Value="Nickname is empty yet, so Flow can tell it has not been set."/>
             <Param Name="Buttons" Value="ACK"/>
           </Call>
 
@@ -457,12 +424,12 @@
            8. The step now says If Nickname, and after Nickname there is
               a button that says "is". Choose that "is" button.
            9. A panel titled "How should it be tested?" opens. Choose
-              the item that says "has a value (IsDefined)".
+              the item that says "is not empty (!IsEmpty)".
            10. Under the If step there is now an indented empty block
               with its own "+ Add a step" button in it. The next two
               comments are the two steps to add inside that indented
               block, in order. Lesson 3 teaches If properly. -->
-      <If VarRef="Nickname" Op="IsDefined">
+      <If VarRef="Nickname" Op="!IsEmpty">
         <Then>
 
           <!-- FlowEditor, step by step, to make this Ask step:
@@ -483,14 +450,14 @@
                   buttons". Under it is a row that says Text, with an
                   empty box after the word Text. Click in that empty box
                   and type this message exactly: Now Nickname is
-                  ${Nickname}, and Flow can tell it holds a value.
+                  ${Nickname}, and Flow can tell it is not empty.
                7. Under the Text row, choose the "+ buttons" button. A
                   row that says Buttons appears, with OK already in its
                   box.
                8. Select the OK in the Buttons box and type ACK over it,
                   so the Buttons box says ACK and nothing else. -->
           <Call CallableRef="UI.Ask">
-            <Param Name="Text" Value="Now Nickname is ${Nickname}, and Flow can tell it holds a value."/>
+            <Param Name="Text" Value="Now Nickname is ${Nickname}, and Flow can tell it is not empty."/>
             <Param Name="Buttons" Value="ACK"/>
           </Call>
 

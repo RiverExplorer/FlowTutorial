@@ -162,35 +162,22 @@ the story of what happens.</p>
          4. Choose &quot;Kind of value&quot;. It starts as &quot;Whole number
             (Int32)&quot;; in the &quot;What kind of value?&quot; list, choose &quot;Text
             (String)&quot; instead.
-         5. Check Where. A new variable starts in the same place as the
+         5. Look at the &quot;Starts as&quot; box. It still shows 0. Select the 0
+            and delete it, so the &quot;Starts as&quot; box is empty and nothing
+            is typed in it. Nickname starts empty on purpose: no
+            nickname has been chosen yet.
+         6. Check Where. A new variable starts in the same place as the
             variable you made before it, and HasKey is in This level,
             so Where should already say &quot;This level (Local)&quot;. If it
             says &quot;Whole game (Global)&quot; instead, choose Where, then
             choose &quot;This level (Local)&quot; in the &quot;Where should it be?&quot;
             list.
-         6. Do not touch the &quot;Starts as&quot; box. Nickname must have no
-            starting value at all, and the &quot;Starts as&quot; box cannot do
-            that: clearing the box writes an empty starting value,
-            Default=&quot;&quot;, and an empty starting value still counts as
-            set. The next steps take the starting value off the line
-            itself.
-         7. Choose XML in the left menu. The whole file is shown as
-            text.
-         8. Find the Nickname line. It looks like this, with a Default
-            part in it: &lt;V Name=&quot;Nickname&quot; Type=&quot;String&quot; Default=&quot;0&quot;
-            Sync=&quot;NoSync&quot;/&gt;
-         9. Delete the Default part of that line, the space before it
-            and Default=&quot;0&quot; itself, and nothing else. If the line says
-            Default=&quot;&quot; instead, delete the space before it and
-            Default=&quot;&quot; itself, and nothing else.
-         10. Check the line now reads exactly: &lt;V Name=&quot;Nickname&quot;
-            Type=&quot;String&quot;/&gt; If your line still has Sync=&quot;NoSync&quot; in it,
-            that is fine; leave it there.
-         Having no Default at all means Nickname starts holding
-         empty text. Empty text is still a value, so near the end
-         of the Task a Clear step leaves Nickname holding no value
-         at all, which is a different state, and Flow can tell the
-         two apart. --&gt;
+         Clearing the &quot;Starts as&quot; box is what makes Nickname start
+         empty. FlowEditor writes that empty start as Default=&quot;&quot; on
+         the line. This file leaves Default out altogether, and the
+         meaning is the same either way: Nickname starts holding
+         empty text, and near the end of the Task an IsEmpty test
+         asks whether it is still empty. --&gt;
     &lt;V Name=&quot;Nickname&quot; Type=&quot;String&quot;/&gt;
 
     &lt;!-- FlowEditor, step by step, to make the Remember Task:
@@ -356,26 +343,6 @@ the story of what happens.</p>
            8. Choose the item that says &quot;A message box closes&quot;. --&gt;
       &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
 
-      &lt;!-- FlowEditor, step by step, to make this Clear step:
-           1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember Task
-              is open.
-           3. Choose the &quot;+ Add a step&quot; button below the steps that are
-              already there.
-           4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at
-              the top. Click in the &quot;Find…&quot; box and type Clear a value.
-           5. Choose the item that says &quot;Clear a value&quot;. Under it, FlowEditor
-              says &quot;Leaves the variable with no value.&quot;
-           6. The new step appears at the end of the list. It says Clear
-              and then a button that says &quot;choose a variable&quot;. Choose
-              that &quot;choose a variable&quot; button.
-           7. A panel titled &quot;Clear which variable?&quot; opens. Choose
-              Nickname in that panel.
-           8. The step now says Clear Nickname. When this step runs,
-              Nickname stops holding empty text and holds no value at
-              all, until a later step gives it one. --&gt;
-      &lt;Set VarRef=&quot;Nickname&quot; Remove=&quot;true&quot;/&gt;
-
       &lt;!-- FlowEditor, step by step, to make this If step:
            1. Choose Tasks in the left menu.
            2. Choose Remember in the list of Tasks, so the Remember Task
@@ -393,12 +360,12 @@ the story of what happens.</p>
            8. The step now says If Nickname, and after Nickname there is
               a button that says &quot;is&quot;. Choose that &quot;is&quot; button.
            9. A panel titled &quot;How should it be tested?&quot; opens. Choose
-              the item that says &quot;has no value (!IsDefined)&quot;.
+              the item that says &quot;is empty (IsEmpty)&quot;.
            10. Under the If step there is now an indented empty block
               with its own &quot;+ Add a step&quot; button in it. The next two
               comments are the two steps to add inside that indented
               block, in order. Lesson 3 teaches If properly. --&gt;
-      &lt;If VarRef=&quot;Nickname&quot; Op=&quot;!IsDefined&quot;&gt;
+      &lt;If VarRef=&quot;Nickname&quot; Op=&quot;IsEmpty&quot;&gt;
         &lt;Then&gt;
 
           &lt;!-- FlowEditor, step by step, to make this Ask step:
@@ -418,7 +385,7 @@ the story of what happens.</p>
                   with the word UI and a button that says &quot;ask with
                   buttons&quot;. Under it is a row that says Text, with an
                   empty box after the word Text. Click in that empty box
-                  and type this message exactly: Nickname holds no value
+                  and type this message exactly: Nickname is empty
                   yet, so Flow can tell it has not been set.
                7. Under the Text row, choose the &quot;+ buttons&quot; button. A
                   row that says Buttons appears, with OK already in its
@@ -426,7 +393,7 @@ the story of what happens.</p>
                8. Select the OK in the Buttons box and type ACK over it,
                   so the Buttons box says ACK and nothing else. --&gt;
           &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
-            &lt;Param Name=&quot;Text&quot; Value=&quot;Nickname holds no value yet, so Flow can tell it has not been set.&quot;/&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Nickname is empty yet, so Flow can tell it has not been set.&quot;/&gt;
             &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
           &lt;/Call&gt;
 
@@ -491,12 +458,12 @@ the story of what happens.</p>
            8. The step now says If Nickname, and after Nickname there is
               a button that says &quot;is&quot;. Choose that &quot;is&quot; button.
            9. A panel titled &quot;How should it be tested?&quot; opens. Choose
-              the item that says &quot;has a value (IsDefined)&quot;.
+              the item that says &quot;is not empty (!IsEmpty)&quot;.
            10. Under the If step there is now an indented empty block
               with its own &quot;+ Add a step&quot; button in it. The next two
               comments are the two steps to add inside that indented
               block, in order. Lesson 3 teaches If properly. --&gt;
-      &lt;If VarRef=&quot;Nickname&quot; Op=&quot;IsDefined&quot;&gt;
+      &lt;If VarRef=&quot;Nickname&quot; Op=&quot;!IsEmpty&quot;&gt;
         &lt;Then&gt;
 
           &lt;!-- FlowEditor, step by step, to make this Ask step:
@@ -517,14 +484,14 @@ the story of what happens.</p>
                   buttons&quot;. Under it is a row that says Text, with an
                   empty box after the word Text. Click in that empty box
                   and type this message exactly: Now Nickname is
-                  ${Nickname}, and Flow can tell it holds a value.
+                  ${Nickname}, and Flow can tell it is not empty.
                7. Under the Text row, choose the &quot;+ buttons&quot; button. A
                   row that says Buttons appears, with OK already in its
                   box.
                8. Select the OK in the Buttons box and type ACK over it,
                   so the Buttons box says ACK and nothing else. --&gt;
           &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
-            &lt;Param Name=&quot;Text&quot; Value=&quot;Now Nickname is ${Nickname}, and Flow can tell it holds a value.&quot;/&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Now Nickname is ${Nickname}, and Flow can tell it is not empty.&quot;/&gt;
             &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
           &lt;/Call&gt;
 
@@ -575,9 +542,9 @@ holds before any step runs. You write it because you know how your game
 begins: the score starts at 0, the player does not have the key yet, so
 <code>HasKey</code> starts <code>false</code>. Notice
 <code>Nickname</code>: it has no <code>Default</code> at all, so it starts
-holding empty words. Empty words are still a value. Holding no value at
-all is a different state in Flow, and the end of this lesson shows how
-Flow tells the two apart.</p>
+empty, holding empty words, because no nickname has been chosen yet.
+Empty is a state Flow can test for, and the end of this lesson shows
+how.</p>
 <h2>Local and Global</h2>
 <p>Where you declare a variable decides how long it lives.
 <code>PlayerName</code>, <code>Score</code>, <code>HasKey</code>, and
@@ -613,28 +580,26 @@ worked out from other variables, as the score is. The second message then
 reads the new values back, and the player sees the score at 10, HasKey
 true, and visits at 1. Nothing in the message text changed. The variables
 changed, and the message followed.</p>
-<h2>Holding no value yet</h2>
-<p>The last part answers a question every game asks: has this been set
-yet? First a Clear step,
-<code>&lt;Set VarRef="Nickname" Remove="true"/&gt;</code>, leaves
-<code>Nickname</code> holding no value at all, instead of the empty words
-it started with. Then
-<code>&lt;If VarRef="Nickname" Op="!IsDefined"&gt;</code> is true, and
-Flow shows the "no value yet" message. Then
-<code>&lt;Set VarRef="Nickname" Value="Captain"/&gt;</code> gives it a
-value, <code>Op="IsDefined"</code> is true, and the last message uses the
-nickname. Read <code>IsDefined</code> as "holds a value" and
-<code>!IsDefined</code> as "holds no value yet." This lesson borrows
+<h2>Empty, or not empty</h2>
+<p>The last part answers a question every game asks about words: has
+anything been put in here yet? <code>Nickname</code> starts empty, so
+<code>&lt;If VarRef="Nickname" Op="IsEmpty"&gt;</code> is true, and Flow
+shows the "is empty yet" message. Then
+<code>&lt;Set VarRef="Nickname" Value="Captain"/&gt;</code> gives it
+words, <code>Op="!IsEmpty"</code> is true, and the last message uses the
+nickname. Read <code>IsEmpty</code> as "is empty" and
+<code>!IsEmpty</code> as "is not empty." The <code>!</code> means "not,"
+here and everywhere else you meet it. This lesson borrows
 <code>&lt;If&gt;</code> for just this one test; Lesson 3 teaches If
 properly, including comparing numbers and words.</p>
 <h2>Running it</h2>
 <p>Open the companion project's Lesson 2 scene and press Play. Four
 messages appear, one at a time, each with an ACK button: the greeting with
 score 0 and visits 0, the key message with score 10 and visits 1, the
-"no value yet" message, and the nickname message. Press ACK after each
+"is empty yet" message, and the nickname message. Press ACK after each
 one. Every Play starts fresh from the Flow file's own starting values,
 so running the lesson a second time shows the same four messages in the
-same order, with visits 0 again and Nickname holding no value yet again.
+same order, with visits 0 again and Nickname empty again.
 Stop Play, change <code>Default="River"</code> to your own name in
 <code>Lesson02-Flow.xml</code>, save, and press Play again: every message
 now uses your name, because the messages read the variable instead of
@@ -645,28 +610,31 @@ placeholder shows where it will sit.)</figcaption></figure>
 <figure class="shot"><img src="images/lesson-02-key.png" alt="Placeholder for a picture of the Lesson 2 key message">
 <figcaption>The second message, after the Set steps: score 10, HasKey true, and visits 1. (Picture to be captured; the
 placeholder shows where it will sit.)</figcaption></figure>
-<figure class="shot"><img src="images/lesson-02-nickname-unset.png" alt="Placeholder for a picture of the Lesson 2 no-value-yet message">
-<figcaption>The third message: Nickname holds no value yet, and Flow can tell. (Picture to be captured; the
+<figure class="shot"><img src="images/lesson-02-nickname-unset.png" alt="Placeholder for a picture of the Lesson 2 is-empty-yet message">
+<figcaption>The third message: Nickname is empty yet, and Flow can tell. (Picture to be captured; the
 placeholder shows where it will sit.)</figcaption></figure>
 <figure class="shot"><img src="images/lesson-02-nickname-set.png" alt="Placeholder for a picture of the Lesson 2 nickname message">
-<figcaption>The fourth message: Nickname is now Captain, and Flow can tell it holds a value. (Picture to be captured; the
+<figcaption>The fourth message: Nickname is now Captain, and Flow can tell it is not empty. (Picture to be captured; the
 placeholder shows where it will sit.)</figcaption></figure>
 <div class="try"><p><strong>Try this:</strong> change the score step to
 <code>Value="${Score} + 25"</code> and run it again. The second message
-shows 25. Then take the Clear step out, the
-<code>&lt;Set VarRef="Nickname" Remove="true"/&gt;</code> line, and run
-it once more: the "no value yet" message no longer appears, because
-Nickname still holds its starting value, empty words, and empty words
-count as a value.</p></div>
+shows 25. Then give Nickname a starting value: change
+<code>&lt;V Name="Nickname" Type="String"/&gt;</code> to
+<code>&lt;V Name="Nickname" Type="String" Default="Skipper"/&gt;</code>
+and run it once more. The "is empty yet" message no longer appears,
+because Nickname is not empty when the test runs. The last message still
+says Captain, because the Set step still puts Captain in Nickname before
+that message. Take the <code>Default="Skipper"</code> back out when you
+are done, so Nickname starts empty again.</p></div>
 <h2>What you have learned</h2>
 <p>A <code>&lt;V&gt;</code> element declares a variable with a name, a
 type, and usually a starting value. Local variables belong to this level;
 Global variables belong to the whole game and are written
 <code>Global.Name</code>. <code>${Name}</code> inside a value reads what
 the variable holds right now, and <code>&lt;Set&gt;</code> changes it. A
-variable with no starting value starts at its type's empty value, a
-Clear step leaves it holding no value at all, and
-<code>IsDefined</code> tells whether it holds one. Your Flow can now
+words variable with no starting value starts empty, and
+<code>IsEmpty</code> tells whether it is still empty, while
+<code>!IsEmpty</code> tells whether it holds words. Your Flow can now
 remember, and everything after this lesson builds on that.</p>
 <p>Next, Lesson 3 teaches Flow to decide: If, so the message, or the
 whole path, changes depending on what your variables hold.</p>
