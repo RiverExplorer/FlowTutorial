@@ -152,8 +152,11 @@
          10. Check the line now reads exactly: <V Name="Nickname"
             Type="String"/> If your line still has Sync="NoSync" in it,
             that is fine; leave it there.
-         Having no Default at all is how Flow knows Nickname has not
-         been set yet. That is different from starting as empty text. -->
+         Having no Default at all means Nickname starts holding
+         empty text. Empty text is still a value, so near the end
+         of the Task a Clear step leaves Nickname holding no value
+         at all, which is a different state, and Flow can tell the
+         two apart. -->
     <V Name="Nickname" Type="String"/>
 
     <!-- FlowEditor, step by step, to make the Remember Task:
@@ -318,6 +321,26 @@
               message box closes.
            8. Choose the item that says "A message box closes". -->
       <Wait EventRef="UI.Answered"/>
+
+      <!-- FlowEditor, step by step, to make this Clear step:
+           1. Choose Tasks in the left menu.
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Clear a value.
+           5. Choose the item that says "Clear a value". Under it, FlowEditor
+              says "Leaves the variable with no value."
+           6. The new step appears at the end of the list. It says Clear
+              and then a button that says "choose a variable". Choose
+              that "choose a variable" button.
+           7. A panel titled "Clear which variable?" opens. Choose
+              Nickname in that panel.
+           8. The step now says Clear Nickname. When this step runs,
+              Nickname stops holding empty text and holds no value at
+              all, until a later step gives it one. -->
+      <Set VarRef="Nickname" Remove="true"/>
 
       <!-- FlowEditor, step by step, to make this If step:
            1. Choose Tasks in the left menu.

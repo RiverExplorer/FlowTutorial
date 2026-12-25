@@ -203,6 +203,36 @@ namespace RiverExplorer.UnitySupport
             _PendingUIPanels =
                 new List<KeyValuePair<string, Canvas>>();
 
+        /**
+         * @brief Forget every static before a Play session starts.
+         * @note The tutorial project turns domain reload off
+         *       for a faster Play, so without this reset the
+         *       statics below survive from one Play session
+         *       into the next in the same editor: the old
+         *       session component, and registrations handed
+         *       over for a host that no longer exists.  A
+         *       lesson then appears to remember the last run
+         *       (Doug, 2026-12-24: Lesson 2 already knew the
+         *       nickname Captain and skipped the message that
+         *       says it holds no value yet).  Subsystem
+         *       registration runs before the first scene loads
+         *       on every Play, domain reload or not, so each
+         *       Play starts with no session and no held
+         *       registrations, and the scene registers its
+         *       panel and actions again as it wakes.
+         */
+        [RuntimeInitializeOnLoadMethod(
+            RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStaticsForPlay()
+        {
+            _Instance = null;
+            _PendingInputActions.Clear();
+            _PendingInputAssets.Clear();
+            _InputActionsHost = null;
+            _RegisteredInputAssets.Clear();
+            _PendingUIPanels.Clear();
+        }
+
         void Awake()
         {
             _Instance = this;
@@ -818,14 +848,40 @@ namespace RiverExplorer.UnitySupport
                 _Hooks.OnLateFrame();
         }
 
+        /**
+         * @brief End the Flow instance with this component.
+         * @note The host detaches first, while the Flow
+         *       instance still stands, and the instance is
+         *       then disposed, which destroys the native
+         *       runtime and every variable value in it.  This
+         *       teardown is what makes each Play session
+         *       start fresh (Doug, 2026-12-24): before it,
+         *       stopping Play left the native instance rooted
+         *       and undisposed in the editor, so a lesson
+         *       could carry values such as a nickname set
+         *       by the last run into the next run instead of
+         *       starting from the Flow file's own defaults.
+         *       In AdventureHUB the holder is
+         *       DontDestroyOnLoad, so this runs only as the
+         *       process ends there, exactly as before.
+         */
         void OnDestroy()
         {
-            // No host detach and no Flow dispose: the combined
-            // session never tore either down, and the holder is
-            // DontDestroyOnLoad, so this runs only as the
-            // process or Play session ends.
+            bool HadFlow = _Flow != null;
+            if (_Host != null)
+                _Host.Detach();
+            if (_Flow != null)
+                _Flow.Dispose();
+            _Host = null;
+            _Flow = null;
+            _FlowReady = false;
             if (_Instance == this)
                 _Instance = null;
+            if (HadFlow)
+                Debug.Log(LogTag + " Flow session ended and "
+                    + "its Flow instance is disposed, so the "
+                    + "next Play starts from the Flow file's "
+                    + "own defaults.");
         }
     }
 }
