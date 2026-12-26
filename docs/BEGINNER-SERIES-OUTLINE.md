@@ -21,8 +21,8 @@ Rules for every lesson:
   (Unity first) provides the world, Flow decides what happens in it.
 - Why: logic changes without recompiling; the same Flow runs on PC, PC-VR,
   and Oculus; a scene's story can be read top to bottom.
-- Tour of the companion project: one scene per lesson, a clean starting
-  scene, where Flow files live, how the game finds them.
+- Tour of the companion project: one scene per lesson, where Flow files
+  live, how the game finds them.
 - What the finished beginner project does (the Lesson 12 room), shown first
   so the reader knows where they are going.
 
@@ -34,10 +34,10 @@ Rules for every lesson:
   time-saving lesson, said plainly.
 
 ## Lesson 2 — Variables: remembering things
-- <V> declarations, types (Boolean, String, numbers), starting values.
+- <V> declarations, types (Bool, String, numbers), starting values.
 - <Set> and reading a value back with ${Name}.
 - Local versus Global: this level versus the whole game; Global.Name.
-- IsDefined: testing whether a variable holds a value yet.
+- IsEmpty and !IsEmpty: testing whether a words variable is still empty.
 
 ## Lesson 3 — Making decisions: If
 - <If> with Then and Else; comparisons (=, !=, <, >).
@@ -79,7 +79,7 @@ Rules for every lesson:
   code, Clear and Enter, right code versus wrong code.
 - This is the first "real game piece" and the reader built all of it.
 
-## Lesson 10 — More than one file: Include and namespaces
+## Lesson 10 — More than one file and FlowEditor: Include, namespaces, and the editor
 - <Include File="KeyPad.xml"/>; why split files; what belongs in which.
 - Namespaces for keeping names apart; the Global namespace rule.
 - FlowEditor: opening the same files in the editor, the Unresolved page,

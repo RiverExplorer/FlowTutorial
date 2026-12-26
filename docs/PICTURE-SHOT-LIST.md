@@ -1,9 +1,12 @@
 # Tutorial picture shot list
 
-Every lesson page has picture slots under `images/`, each with a caption
-saying what the reader should see. Until a real capture replaces it, each
-file in `images/` is a clearly marked placeholder picture with the same
-name, so capturing a picture is just saving over the placeholder.
+Every lesson page has pictures under `images/`, each with a caption saying
+what the reader should see. Ten of the eleven pictures are real captures.
+The only picture still to be captured is `images/lesson-00-room.png`, the
+finished tutorial room, which waits for the Lesson 12 room; until then its
+clearly marked placeholder stays, and its caption and alt text say so. The
+real pictures carry no placeholder text in their captions or alt text, and
+recapturing one is just saving over the file with the same name.
 
 Game pictures are captured in Unity during Play. Set the Game view to
 1920x1080 first, press Play, wait for the message named below, then
@@ -15,7 +18,7 @@ saved at the Game view size, 1920x1080.
 FlowEditor pictures are captured from the real FlowEditor in a browser.
 Open the Lesson 1 or Lesson 2 Flow file in FlowEditor, go to the page
 named below, and save a browser screenshot at about 1600x1000 over the
-placeholder with the exact filename.
+existing picture with the exact filename.
 
 ## Lesson 0
 
@@ -45,10 +48,10 @@ placeholder with the exact filename.
 - `images/lesson-02-key.png` — after one ACK, the key message with
   score 10, HasKey true, and visits 1.
 - `images/lesson-02-nickname-unset.png` — after the second ACK, the
-  "Nickname holds no value yet" message.
+  "Nickname is empty yet" message.
 - `images/lesson-02-nickname-set.png` — after the third ACK, the
   "Now Nickname is Captain" message.
 
 After capturing, commit and push the changed files in `images/` from
-`D:/Tutorial`. The pages need no change; they already point at these
-filenames.
+`D:/Tutorial`. The pages already point at these filenames, and a real
+capture needs no placeholder text in its caption or alt text.
