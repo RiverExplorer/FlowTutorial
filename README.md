@@ -17,11 +17,13 @@ CoOp.RiverExplorerCDN.com. The Flow files in `examples/` are identical to
 the Flow shown on the lesson pages, so what you read is what you download
 and run.
 
-Start with `index.html`, then Lesson 0, Lesson 1, and Lesson 2. The
+Start with `index.html`, then Lesson 0, Lesson 1, Lesson 2, and Lesson 3. The
 beginner series outline is in `docs/BEGINNER-SERIES-OUTLINE.md`. The Unity
 follow-along project is in this repository at `unity/FlowTutorial/`, and
 you open it in Unity 6000.7.1f1. Its lesson scenes are
-`Assets/Scenes/Lesson_01.unity` and `Assets/Scenes/Lesson_02.unity`, Flow
+`Assets/Scenes/Lesson_01.unity`, `Assets/Scenes/Lesson_02.unity`, and
+`Assets/Scenes/Lesson_03.unity`, Flow
 is already installed in the project under `Assets/RiverExplorer/Flow/`, and
 the editable Flow files are `Assets/StreamingAssets/Flow/Lesson01-Flow.xml`
-and `Assets/StreamingAssets/Flow/Lesson02-Flow.xml`.
+`Assets/StreamingAssets/Flow/Lesson02-Flow.xml`, and
+`Assets/StreamingAssets/Flow/Lesson03-Flow.xml`.

@@ -44,6 +44,10 @@ namespace RiverExplorer.FlowTutorial.Editor
         const string Lesson02ScenePath =
             "Assets/Scenes/Lesson_02.unity";
 
+        /** @brief Where the Lesson 3 scene lives. */
+        const string Lesson03ScenePath =
+            "Assets/Scenes/Lesson_03.unity";
+
         /**
          * @brief Open Lesson_01 and give it the Flow pieces.
          * @note Saves the scene when it is done.  If another
@@ -74,6 +78,23 @@ namespace RiverExplorer.FlowTutorial.Editor
         {
             SetUpLessonScene(Lesson02ScenePath,
                 "Flow/Lesson02-Flow.xml", "Lesson_02");
+        }
+
+        /**
+         * @brief Open Lesson_03 and give it the Flow pieces.
+         * @note Lesson_03 is created by copying Lesson_01
+         *       when it does not exist yet, so the camera,
+         *       Canvas, and EventSystem come with it; the
+         *       bootstrap is then pointed at the Lesson 3
+         *       Flow file.  Running this again only checks
+         *       the scene and saves it.
+         */
+        [MenuItem("RiverExplorer/Flow Tutorial/" +
+            "Set Up Lesson 03 Scene")]
+        public static void SetUpLesson03Scene()
+        {
+            SetUpLessonScene(Lesson03ScenePath,
+                "Flow/Lesson03-Flow.xml", "Lesson_03");
         }
 
         /**

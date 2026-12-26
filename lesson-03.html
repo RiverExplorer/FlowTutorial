@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: Making decisions: If — Learning Flow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+<span class="title">Learning Flow</span>
+<a href="index.html">Beginner lessons</a>
+<a href="#">Advanced examples (coming)</a>
+<a href="#">Reference A–Z (coming)</a>
+</header>
+<main>
+
+<h1>Lesson 3: Making decisions: If</h1>
+<p>Lesson 2 gave your Flow a memory, and at the end it borrowed
+<code>&lt;If&gt;</code> for one small test: is Nickname empty, or is it
+not? This lesson teaches If properly. Your Flow will test what its
+variables hold and take a different path depending on the answer: a gate
+that is locked while the player has no key, and open once they do. That
+is the whole lesson, and it is the step that turns remembered values into
+decisions.</p>
+<h2>The whole file</h2>
+<p>Here is the complete Flow file for this lesson. It is also in the
+repository as <code>examples/lesson-03/Lesson03-Flow.xml</code>, identical
+to what you see here. It is longer than the Lesson 2 file, mostly because
+each decision carries the messages for every path it could take, even
+though only one path runs each time.</p>
+<p>The comments in the file are there so the XML does not look like
+something you must type by hand. Each comment says what you would do in
+FlowEditor, the visual editor from Lesson 0, to create that part: which
+page to open, which button to choose, and what to fill in. Lesson 10
+teaches FlowEditor properly. For now, read the comments as a promise
+that there is a button behind every line, and read the XML itself as
+the story of what happens.</p>
+<pre><code>&lt;!--
+  Lesson 3: Making decisions: If.
+
+  You do not have to type this XML by hand. FlowEditor is a visual
+  editor for Flow files, and every FlowEditor comment in this file
+  is a numbered list of steps: do step 1, then step 2, and so on,
+  and you will have made the part of the file under that comment.
+  Lesson 10 teaches FlowEditor properly. Until then, reading the
+  XML is enough, and editing a value in a text editor is all
+  these lessons ask of you.
+--&gt;
+&lt;Flow&gt;
+
+
+  &lt;!-- FlowEditor, step by step, to make this Require line:
+       1. Choose Libraries in the left menu. The left menu entry is
+          called Libraries; there is no other page to open first.
+       2. Find the UI switch, the one described as &quot;Show messages and
+          text, and ask questions&quot;, and turn that switch on.
+       3. A &quot;short name&quot; box appears under the UI switch. The short name
+          box starts blank; nothing is typed in it for you.
+       4. Click in the blank short name box and type UI. Type only those
+          two letters, with nothing before or after them.
+       Turning the switch on and typing the short name together write
+       the Require line below. --&gt;
+
+  &lt;Require Library=&quot;Flow.UI&quot; As=&quot;UI&quot;/&gt;
+  &lt;Local&gt;
+
+    &lt;!-- FlowEditor, step by step, to make the PlayerName variable:
+         1. Choose Variables in the left menu.
+         2. Choose &quot;+ Add a variable&quot;.
+         3. The name box starts with NewVariable in it, already selected.
+            Type PlayerName over it, so the name box says PlayerName and
+            nothing else.
+         4. Choose &quot;Kind of value&quot;. It starts as &quot;Whole number (Int32)&quot;;
+            in the &quot;What kind of value?&quot; list, choose &quot;Text (String)&quot;
+            instead.
+         5. Look at the &quot;Starts as&quot; box. It still shows 0. Select the 0
+            and type River over it, so the box says River and nothing
+            else. Do not type quote marks around River.
+         6. Check Where. It must say &quot;This level (Local)&quot;. If it says
+            &quot;Whole game (Global)&quot; instead, choose Where, then choose &quot;This
+            level (Local)&quot; in the &quot;Where should it be?&quot; list.
+         One note that applies to every variable in this lesson:
+         FlowEditor also writes Sync=&quot;NoSync&quot; on each variable it adds.
+         This file leaves Sync=&quot;NoSync&quot; out, and the meaning is the
+         same either way. --&gt;
+
+    &lt;V Name=&quot;PlayerName&quot; Type=&quot;String&quot; Default=&quot;River&quot;/&gt;
+
+    &lt;!-- FlowEditor, step by step, to make the Score variable:
+         1. Choose Variables in the left menu.
+         2. Choose &quot;+ Add a variable&quot;.
+         3. The name box starts with NewVariable in it, already selected.
+            Type Score over it, so the name box says Score and nothing
+            else.
+         4. Check &quot;Kind of value&quot;. A new variable already says &quot;Whole
+            number (Int32)&quot;, which is what Score needs, so leave it as it
+            is. If it says anything else, choose &quot;Kind of value&quot;, then
+            choose &quot;Whole number (Int32)&quot; in the &quot;What kind of value?&quot;
+            list.
+         5. Check the &quot;Starts as&quot; box. A new variable already starts as 0,
+            which is what Score needs, so leave the 0 there. If the box
+            says anything else, select what is in it and type 0 over it.
+         6. Check Where. A new variable starts in the same place as the
+            variable you made before it, and PlayerName is in This level,
+            so Where should already say &quot;This level (Local)&quot;. If it says
+            &quot;Whole game (Global)&quot; instead, choose Where, then choose &quot;This
+            level (Local)&quot; in the &quot;Where should it be?&quot; list. --&gt;
+
+    &lt;V Name=&quot;Score&quot; Type=&quot;Int32&quot; Default=&quot;0&quot;/&gt;
+
+    &lt;!-- FlowEditor, step by step, to make the HasKey variable:
+         1. Choose Variables in the left menu.
+         2. Choose &quot;+ Add a variable&quot;.
+         3. The name box starts with NewVariable in it, already selected.
+            Type HasKey over it, so the name box says HasKey and nothing
+            else.
+         4. Choose &quot;Kind of value&quot;. It starts as &quot;Whole number (Int32)&quot;;
+            in the &quot;What kind of value?&quot; list, choose &quot;Yes or no (Bool)&quot;
+            instead.
+         5. Choose the &quot;Starts as&quot; chip. In the &quot;Choose a value&quot; list,
+            choose No. Choosing No is what writes the starting value false
+            in the file below; do not type the word false anywhere.
+         6. Check Where. A new variable starts in the same place as the
+            variable you made before it, and Score is in This level, so
+            Where should already say &quot;This level (Local)&quot;. If it says
+            &quot;Whole game (Global)&quot; instead, choose Where, then choose &quot;This
+            level (Local)&quot; in the &quot;Where should it be?&quot; list. --&gt;
+
+    &lt;V Name=&quot;HasKey&quot; Type=&quot;Bool&quot; Default=&quot;false&quot;/&gt;
+
+    &lt;!-- FlowEditor, step by step, to make the Gate Task:
+         1. Choose Tasks in the left menu.
+         2. Choose &quot;+ Add a Task&quot;.
+         3. The name box starts with NewTask in it, already selected. Type
+            Gate over it, so the name box says Gate and nothing else.
+         4. Check the &quot;Starts by itself&quot; switch. It is already on for a
+            new Task; if it is off, turn it on.
+         5. Check Where. It must say &quot;This level (Local)&quot;. If it says
+            anything else, choose Where, then choose &quot;This level (Local)&quot;
+            in the &quot;Where should it be?&quot; list. --&gt;
+
+    &lt;Task Name=&quot;Gate&quot; AutoStart=&quot;true&quot;&gt;
+
+      &lt;!-- FlowEditor, step by step, to make this If step:
+           1. Choose Tasks in the left menu.
+           2. Choose Gate in the list of Tasks, so the Gate Task is open.
+           3. Choose the &quot;+ Add a step&quot; button below the steps that are
+              already there.
+           4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+              top. Click in the &quot;Find…&quot; box and type If.
+           5. Choose the item that says &quot;If…&quot;.
+           6. The new step appears at the end of the list. It says If and
+              then a button that says &quot;choose a variable&quot;. Choose that
+              &quot;choose a variable&quot; button.
+           7. A panel titled &quot;Test which variable?&quot; opens. Choose HasKey in
+              that panel.
+           8. The step now says If HasKey, and after HasKey there is a
+              button that says &quot;is&quot; and a chip that says yes. If the button
+              says anything else, choose that button, then choose the item
+              that says &quot;is (=)&quot; in the &quot;How should it be tested?&quot; panel.
+           9. If the chip after &quot;is&quot; does not say yes, choose that chip,
+              then choose Yes in the &quot;Choose a value&quot; panel. Choosing Yes is
+              what writes the test =true in the file below; do not type the
+              word true anywhere.
+           10. Under the If step there is now an indented empty block with
+              its own &quot;+ Add a step&quot; button in it. The next comments are the
+              steps to add inside that block first, and then inside the
+              &quot;Otherwise (Else)&quot; block, in order. --&gt;
+      &lt;If VarRef=&quot;HasKey&quot; Op=&quot;=true&quot;&gt;
+        &lt;Then&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               5. Choose the item that says &quot;Ask with buttons&quot;.
+               6. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  The gate opens, ${PlayerName}. HasKey is ${HasKey} now, so
+                  Flow took the first path.
+               7. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               8. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;The gate opens, ${PlayerName}. HasKey is ${HasKey} now, so Flow took the first path.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Then&gt;
+        &lt;Else&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ otherwise&quot; button under the If step. An
+                  &quot;Otherwise (Else)&quot; line appears, with its own indented empty
+                  block under it.
+               4. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               5. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               6. Choose the item that says &quot;Ask with buttons&quot;.
+               7. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  The gate is locked, ${PlayerName}. HasKey is ${HasKey}, so
+                  Flow took the otherwise path.
+               8. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               9. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;The gate is locked, ${PlayerName}. HasKey is ${HasKey}, so Flow took the otherwise path.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Else&gt;
+      &lt;/If&gt;
+
+      &lt;!-- FlowEditor, step by step, to make this Set step for HasKey:
+           1. Choose Tasks in the left menu.
+           2. Choose Gate in the list of Tasks, so the Gate Task is open.
+           3. Choose the &quot;+ Add a step&quot; button below the steps that are
+              already there.
+           4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+              top. Click in the &quot;Find…&quot; box and type Set a value.
+           5. Choose the item that says &quot;Set a value&quot;.
+           6. The new step appears at the end of the list. It says Set and
+              then a button that says &quot;choose a variable&quot;. Choose that
+              &quot;choose a variable&quot; button.
+           7. A panel titled &quot;Set which variable?&quot; opens. Choose HasKey in
+              that panel.
+           8. The step now says Set HasKey to, and after the word to there
+              is a button that says &quot;choose…&quot;. Choose that &quot;choose…&quot; button.
+           9. A panel titled &quot;Choose a value&quot; opens. Choose Yes in that
+              panel. Choosing Yes is what writes the value true in the file
+              below; do not type the word true anywhere. --&gt;
+
+      &lt;Set VarRef=&quot;HasKey&quot; Value=&quot;true&quot;/&gt;
+
+      &lt;!-- FlowEditor, step by step, to make this Set step for Score:
+           1. Choose Tasks in the left menu.
+           2. Choose Gate in the list of Tasks, so the Gate Task is open.
+           3. Choose the &quot;+ Add a step&quot; button below the steps that are
+              already there.
+           4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+              top. Click in the &quot;Find…&quot; box and type Set a value.
+           5. Choose the item that says &quot;Set a value&quot;.
+           6. The new step appears at the end of the list. It says Set and
+              then a button that says &quot;choose a variable&quot;. Choose that
+              &quot;choose a variable&quot; button.
+           7. A panel titled &quot;Set which variable?&quot; opens. Choose Score in
+              that panel.
+           8. The step now says Set Score to, with an empty box after the
+              word to. Click in that empty box and type this exactly:
+              ${Score} + 10 --&gt;
+
+      &lt;Set VarRef=&quot;Score&quot; Value=&quot;${Score} + 10&quot;/&gt;
+
+      &lt;!-- FlowEditor, step by step, to make this If step:
+           1. Choose Tasks in the left menu.
+           2. Choose Gate in the list of Tasks, so the Gate Task is open.
+           3. Choose the &quot;+ Add a step&quot; button below the steps that are
+              already there.
+           4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+              top. Click in the &quot;Find…&quot; box and type If.
+           5. Choose the item that says &quot;If…&quot;.
+           6. The new step appears at the end of the list. It says If and
+              then a button that says &quot;choose a variable&quot;. Choose that
+              &quot;choose a variable&quot; button.
+           7. A panel titled &quot;Test which variable?&quot; opens. Choose HasKey in
+              that panel.
+           8. The step now says If HasKey, and after HasKey there is a
+              button that says &quot;is&quot; and a chip that says yes. If the button
+              says anything else, choose that button, then choose the item
+              that says &quot;is (=)&quot; in the &quot;How should it be tested?&quot; panel.
+           9. If the chip after &quot;is&quot; does not say yes, choose that chip,
+              then choose Yes in the &quot;Choose a value&quot; panel. Choosing Yes is
+              what writes the test =true in the file below; do not type the
+              word true anywhere.
+           10. Under the If step there is now an indented empty block with
+              its own &quot;+ Add a step&quot; button in it. The next comments are the
+              steps to add inside that block first, and then inside the
+              &quot;Otherwise (Else)&quot; block, in order. --&gt;
+      &lt;If VarRef=&quot;HasKey&quot; Op=&quot;=true&quot;&gt;
+        &lt;Then&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               5. Choose the item that says &quot;Ask with buttons&quot;.
+               6. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  The gate opens, ${PlayerName}. HasKey is ${HasKey} now, so
+                  Flow took the first path.
+               7. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               8. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;The gate opens, ${PlayerName}. HasKey is ${HasKey} now, so Flow took the first path.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Then&gt;
+        &lt;Else&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ otherwise&quot; button under the If step. An
+                  &quot;Otherwise (Else)&quot; line appears, with its own indented empty
+                  block under it.
+               4. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               5. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               6. Choose the item that says &quot;Ask with buttons&quot;.
+               7. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  The gate is locked, ${PlayerName}. HasKey is ${HasKey}, so
+                  Flow took the otherwise path.
+               8. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               9. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;The gate is locked, ${PlayerName}. HasKey is ${HasKey}, so Flow took the otherwise path.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Else&gt;
+      &lt;/If&gt;
+
+      &lt;!-- FlowEditor, step by step, to make this If step:
+           1. Choose Tasks in the left menu.
+           2. Choose Gate in the list of Tasks, so the Gate Task is open.
+           3. Choose the &quot;+ Add a step&quot; button below the steps that are
+              already there.
+           4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+              top. Click in the &quot;Find…&quot; box and type If.
+           5. Choose the item that says &quot;If…&quot;.
+           6. The new step appears at the end of the list. It says If and
+              then a button that says &quot;choose a variable&quot;. Choose that
+              &quot;choose a variable&quot; button.
+           7. A panel titled &quot;Test which variable?&quot; opens. Choose Score in
+              that panel.
+           8. The step now says If Score, and after Score there is a button
+              that says &quot;is&quot;. Choose that &quot;is&quot; button.
+           9. A panel titled &quot;How should it be tested?&quot; opens. Choose the
+              item that says &quot;is at least (&gt;=)&quot;.
+           10. After the &quot;is at least&quot; button there is an empty box. Click in
+              that empty box and type 10, so the step reads If Score is at
+              least 10.
+           11. Under the If step there is now an indented empty block with
+              its own &quot;+ Add a step&quot; button in it. The next comments are the
+              steps to add inside that block first, then inside the &quot;Or if
+              (ElseIf)&quot; block, and then inside the &quot;Otherwise (Else)&quot; block,
+              in order. --&gt;
+      &lt;If VarRef=&quot;Score&quot; Op=&quot;&gt;=10&quot;&gt;
+        &lt;Then&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               5. Choose the item that says &quot;Ask with buttons&quot;.
+               6. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  Your score is ${Score}. That is at least 10, so you earn the
+                  gold badge.
+               7. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               8. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Your score is ${Score}. That is at least 10, so you earn the gold badge.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Then&gt;
+        &lt;ElseIf VarRef=&quot;Score&quot; Op=&quot;&gt;0&quot;&gt;
+          &lt;Then&gt;
+
+            &lt;!-- FlowEditor, step by step, to make this Ask step:
+                 1. Choose Tasks in the left menu.
+                 2. Choose Gate in the list of Tasks, so the Gate Task is open.
+                 3. Choose the &quot;+ or if&quot; button under the If step. An &quot;Or if
+                    (ElseIf)&quot; line appears, with a button that says &quot;choose a
+                    variable&quot; on it and its own indented empty block under it.
+                 4. Choose that &quot;choose a variable&quot; button on the &quot;Or if (ElseIf)&quot;
+                    line. A panel titled &quot;Test which variable?&quot; opens. Choose
+                    Score in that panel.
+                 5. The &quot;Or if (ElseIf)&quot; line now says Or if Score, and after
+                    Score there is a button that says &quot;is&quot;. Choose that &quot;is&quot;
+                    button.
+                 6. A panel titled &quot;How should it be tested?&quot; opens. Choose the
+                    item that says &quot;is more than (&gt;)&quot;.
+                 7. After the &quot;is more than&quot; button there is an empty box. Click
+                    in that empty box and type 0, so the line reads Or if Score is
+                    more than 0.
+                 8. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                    block under the &quot;Or if (ElseIf)&quot; line. Do not choose the &quot;+
+                    Add a step&quot; button below that whole block; that one adds a
+                    step after the If, not inside it.
+                 9. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                    top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+                 10. Choose the item that says &quot;Ask with buttons&quot;.
+                 11. The new step appears at the end of the list. It starts with
+                    the word UI and a button that says &quot;ask with buttons&quot;. Under
+                    it is a row that says Text, with an empty box after the word
+                    Text. Click in that empty box and type this message exactly:
+                    Your score is ${Score}. That is more than 0, so you earn the
+                    silver badge.
+                 12. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                    says Buttons appears, with OK already in its box.
+                 13. Select the OK in the Buttons box and type ACK over it, so the
+                    Buttons box says ACK and nothing else. --&gt;
+            &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+              &lt;Param Name=&quot;Text&quot; Value=&quot;Your score is ${Score}. That is more than 0, so you earn the silver badge.&quot;/&gt;
+              &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+            &lt;/Call&gt;
+
+            &lt;!-- FlowEditor, step by step, to make this Wait step:
+                 1. Choose Tasks in the left menu.
+                 2. Choose Gate in the list of Tasks, so the Gate Task is open.
+                 3. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                    block under the &quot;Or if (ElseIf)&quot; line. Do not choose the &quot;+
+                    Add a step&quot; button below that whole block; that one adds a
+                    step after the If, not inside it.
+                 4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                    top. Click in the &quot;Find…&quot; box and type Wait for something to
+                    happen.
+                 5. Choose the item that says &quot;Wait for something to happen&quot;.
+                 6. The new step appears at the end of the list. It says &quot;Wait
+                    until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                    that &quot;choose an Event&quot; button.
+                 7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                    &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                    message box closes.
+                 8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+            &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+          &lt;/Then&gt;
+        &lt;/ElseIf&gt;
+        &lt;Else&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ otherwise&quot; button under the If step. An
+                  &quot;Otherwise (Else)&quot; line appears, with its own indented empty
+                  block under it.
+               4. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               5. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               6. Choose the item that says &quot;Ask with buttons&quot;.
+               7. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  Your score is ${Score}. No badge yet; earn some points and try
+                  again.
+               8. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               9. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Your score is ${Score}. No badge yet; earn some points and try again.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Else&gt;
+      &lt;/If&gt;
+
+      &lt;!-- FlowEditor, step by step, to make this If step with two tests:
+           1. Choose Tasks in the left menu.
+           2. Choose Gate in the list of Tasks, so the Gate Task is open.
+           3. Choose the &quot;+ Add a step&quot; button below the steps that are
+              already there.
+           4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+              top. Click in the &quot;Find…&quot; box and type If.
+           5. Choose the item that says &quot;If…&quot;.
+           6. The new step appears at the end of the list. It says If and
+              then a button that says &quot;choose a variable&quot;. Choose that
+              &quot;choose a variable&quot; button.
+           7. A panel titled &quot;Test which variable?&quot; opens. Choose HasKey in
+              that panel.
+           8. The step now says If HasKey, and after HasKey there is a
+              button that says &quot;is&quot; and a chip that says yes. If either one
+              says anything else, set them the same way as the gate test
+              above: &quot;is (=)&quot; in the &quot;How should it be tested?&quot; panel, and
+              Yes in the &quot;Choose a value&quot; panel.
+           9. Choose the &quot;+ and / or&quot; button after the HasKey test. The step
+              now holds two tests under a chip that says &quot;all of these are
+              true&quot;. That chip is what writes the And in the file below, and
+              the first test is the HasKey test you just made.
+           10. The second test says &quot;choose a variable&quot;. Choose that &quot;choose
+              a variable&quot; button. A panel titled &quot;Test which variable?&quot;
+              opens. Choose Score in that panel.
+           11. The second test now says Score, and after Score there is a
+              button that says &quot;is&quot;. Choose that &quot;is&quot; button.
+           12. A panel titled &quot;How should it be tested?&quot; opens. Choose the
+              item that says &quot;is at least (&gt;=)&quot;.
+           13. After the &quot;is at least&quot; button there is an empty box. Click in
+              that empty box and type 5, so the second test reads Score is
+              at least 5.
+           14. Under the If step there is now an indented empty block with
+              its own &quot;+ Add a step&quot; button in it. The next comments are the
+              steps to add inside that block first, and then inside the
+              &quot;Otherwise (Else)&quot; block, in order. --&gt;
+      &lt;If&gt;
+        &lt;And&gt;
+          &lt;If VarRef=&quot;HasKey&quot; Op=&quot;=true&quot;/&gt;
+          &lt;If VarRef=&quot;Score&quot; Op=&quot;&gt;=5&quot;/&gt;
+        &lt;/And&gt;
+        &lt;Then&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               5. Choose the item that says &quot;Ask with buttons&quot;.
+               6. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  Both tests are true: HasKey is ${HasKey} and your score is
+                  ${Score}, which is at least 5. The gate stays open.
+               7. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               8. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Both tests are true: HasKey is ${HasKey} and your score is ${Score}, which is at least 5. The gate stays open.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the first
+                  indented block under the If step, above the &quot;+ or if&quot; and &quot;+
+                  otherwise&quot; buttons. Do not choose the &quot;+ Add a step&quot; button
+                  below that whole block; that one adds a step after the If, not
+                  inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Then&gt;
+        &lt;Else&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Ask step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ otherwise&quot; button under the If step. An
+                  &quot;Otherwise (Else)&quot; line appears, with its own indented empty
+                  block under it.
+               4. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               5. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Ask with buttons.
+               6. Choose the item that says &quot;Ask with buttons&quot;.
+               7. The new step appears at the end of the list. It starts with
+                  the word UI and a button that says &quot;ask with buttons&quot;. Under
+                  it is a row that says Text, with an empty box after the word
+                  Text. Click in that empty box and type this message exactly:
+                  Something is still missing, so the gate stays shut for now.
+               8. Under the Text row, choose the &quot;+ buttons&quot; button. A row that
+                  says Buttons appears, with OK already in its box.
+               9. Select the OK in the Buttons box and type ACK over it, so the
+                  Buttons box says ACK and nothing else. --&gt;
+          &lt;Call CallableRef=&quot;UI.Ask&quot;&gt;
+            &lt;Param Name=&quot;Text&quot; Value=&quot;Something is still missing, so the gate stays shut for now.&quot;/&gt;
+            &lt;Param Name=&quot;Buttons&quot; Value=&quot;ACK&quot;/&gt;
+          &lt;/Call&gt;
+
+          &lt;!-- FlowEditor, step by step, to make this Wait step:
+               1. Choose Tasks in the left menu.
+               2. Choose Gate in the list of Tasks, so the Gate Task is open.
+               3. Choose the &quot;+ Add a step&quot; button that is inside the indented
+                  block under the &quot;Otherwise (Else)&quot; line. Do not choose the &quot;+
+                  Add a step&quot; button below that whole block; that one adds a
+                  step after the If, not inside it.
+               4. A panel titled &quot;Add a step&quot; opens, with a &quot;Find…&quot; box at the
+                  top. Click in the &quot;Find…&quot; box and type Wait for something to
+                  happen.
+               5. Choose the item that says &quot;Wait for something to happen&quot;.
+               6. The new step appears at the end of the list. It says &quot;Wait
+                  until&quot; and then a button that says &quot;choose an Event&quot;. Choose
+                  that &quot;choose an Event&quot; button.
+               7. A panel titled &quot;Wait for what to happen?&quot; opens, with a
+                  &quot;Find…&quot; box at the top. Click in the &quot;Find…&quot; box and type
+                  message box closes.
+               8. Choose the item that says &quot;A message box closes&quot;. --&gt;
+          &lt;Wait EventRef=&quot;UI.Answered&quot;/&gt;
+        &lt;/Else&gt;
+      &lt;/If&gt;
+
+    &lt;/Task&gt;
+  &lt;/Local&gt;
+&lt;/Flow&gt;</code></pre>
+<figure class="shot"><img src="images/floweditor-task-gate.png" alt="Placeholder for a picture of the Gate Task in FlowEditor">
+<figcaption>The Gate Task in FlowEditor, with Starts by itself on and its If steps listed under Steps. (Picture to be captured; the
+placeholder shows where it will sit.)</figcaption></figure>
+<h2>The values in this lesson</h2>
+<p>The file declares three Local variables, all names you met in
+Lesson 2. <code>PlayerName</code> is a <code>String</code> starting as
+<code>River</code>, because the messages speak to the player by name and
+you chose that name as the starting value.
+<code>Score</code> is an <code>Int32</code> starting at <code>0</code>,
+because the player has earned no points yet.
+<code>HasKey</code> is a <code>Bool</code> starting as
+<code>false</code>, because the player does not have the gate key yet.
+Every number and word the decisions compare against — <code>true</code>,
+<code>10</code>, <code>0</code>, and <code>5</code> — is explained where
+its test appears below. The <code>ACK</code> button on every message is
+the same as before: the player only needs to say "I saw it," and the
+<code>&lt;Wait EventRef="UI.Answered"/&gt;</code> after each message pauses
+the Task until they do.</p>
+<h2>Then, and otherwise</h2>
+<p>The first decision is the gate. Read
+<code>&lt;If VarRef="HasKey" Op="=true"&gt;</code> as a question: "is
+HasKey true?" <code>VarRef</code> names the variable being tested, and
+<code>Op</code> holds the test itself, here <code>=true</code>, because
+you chose true as the value that means the player has the key. Inside
+the If there are two blocks. The <code>&lt;Then&gt;</code> block runs
+when the answer is yes, and it shows the gate opening. The
+<code>&lt;Else&gt;</code> block runs when the answer is no — FlowEditor
+calls it "Otherwise" — and it shows the gate locked. Exactly one of the
+two blocks runs, never both, and then the Task carries on after the
+whole If.</p>
+<p>Notice the order in the file versus the order you will see. The Then
+block is written first, but HasKey starts as false, so the first time
+this test runs, Flow skips the Then block and takes the Else block: the
+gate is locked. Then two <code>&lt;Set&gt;</code> steps change the
+values — <code>HasKey</code> becomes <code>true</code>, because the
+player picks up the key, and <code>Score</code> becomes
+<code>${Score} + 10</code>, ten points for finding it — and the very
+same gate test runs again. This time the answer is yes, so the Then
+block runs and the gate opens. The test did not change. The values did,
+and the path followed. That is what a decision is for.</p>
+<h2>Comparing values</h2>
+<p>The test in <code>Op</code> is a comparison: a sign, then the value
+to compare against. These are the six comparisons for numbers:</p>
+<table>
+<tr><th>Written</th><th>Read as</th><th>Example</th></tr>
+<tr><td><code>=</code></td><td>is</td><td><code>Op="=10"</code> — Score is 10</td></tr>
+<tr><td><code>!=</code></td><td>is not</td><td><code>Op="!=10"</code> — Score is not 10</td></tr>
+<tr><td><code>&lt;</code></td><td>is less than</td><td><code>Op="&amp;lt;10"</code> — Score is less than 10</td></tr>
+<tr><td><code>&lt;=</code></td><td>is at most</td><td><code>Op="&amp;lt;=10"</code> — Score is 10 or less</td></tr>
+<tr><td><code>&gt;=</code></td><td>is at least</td><td><code>Op="&gt;=10"</code> — Score is 10 or more</td></tr>
+<tr><td><code>&gt;</code></td><td>is more than</td><td><code>Op="&gt;0"</code> — Score is more than 0</td></tr>
+</table>
+<p>One writing rule matters here. Inside an XML attribute, the
+<code>&lt;</code> sign starts a new element as far as XML is concerned,
+so a less-than test must be written <code>&amp;lt;</code>, as in
+<code>Op="&amp;lt;10"</code> and <code>Op="&amp;lt;=10"</code>. Flow reads
+that back as the less-than sign you meant. The other signs need no such
+care.</p>
+<p>Not every kind of value takes every comparison. A <code>Bool</code>
+compares only with <code>=</code> and <code>!=</code>, against
+<code>true</code> or <code>false</code>, because yes-or-no has no
+"more than." Words compare with <code>=</code> and <code>!=</code> too:
+<code>&lt;If VarRef="PlayerName" Op="=River"&gt;</code> asks whether the
+name is exactly River, and <code>Op="!=River"</code> asks whether it is
+anything else. You write the words with no quote marks around them,
+because everything inside the <code>Op</code> quotes is already the
+value. Numbers take all six comparisons, which is what the next
+decision uses.</p>
+<h2>Or if: more than two paths</h2>
+<p>After the gate opens, the file awards a badge for the score. Three
+outcomes need more than Then and Else, so this If has a middle part:
+<code>&lt;ElseIf VarRef="Score" Op="&gt;0"&gt;</code>, which FlowEditor
+calls "Or if." Read the whole decision top to bottom, the way Flow runs
+it. First test: is Score at least 10? You chose 10 as the gold mark, so
+a score of 10 or more earns the gold badge, and no later part is even
+looked at. Or if that failed: is Score more than 0? Any points at all
+earn the silver badge. Otherwise, with no test of its own because it
+catches everything left over, the score is still 0 and there is no
+badge yet. The first test that answers yes wins, so the order you write
+the parts in is part of the meaning: gold is tested before silver,
+because a gold score would pass the silver test too.</p>
+<p>Score is 10 when this decision runs, so the first test answers yes
+and you will see the gold message. The silver and no-badge messages are
+in the file, ready for other scores, and the "Try this" at the end of
+the lesson makes one of them appear.</p>
+<h2>Two tests at once: And, Or, and Not</h2>
+<p>The last decision asks two questions at once: does the player have
+the key, and is the score at least 5? You chose 5 as the mark that
+counts as having done well enough, separate from the gold mark of 10.
+When a decision needs more than one test, the If carries no
+<code>VarRef</code> or <code>Op</code> of its own. Instead it holds one
+group first — here <code>&lt;And&gt;</code> — and inside the group each
+test is written as a small If with only its test and no blocks:
+<code>&lt;If VarRef="HasKey" Op="=true"/&gt;</code> and
+<code>&lt;If VarRef="Score" Op="&gt;=5"/&gt;</code>. Then comes the
+<code>&lt;Then&gt;</code> block, and the <code>&lt;Else&gt;</code> block
+after it, exactly as before. And means every test in the group must
+answer yes. Both do here, so the last message says both tests are
+true.</p>
+<p>The same shape gives you the other two groupings, even though this
+lesson does not run them. <code>&lt;Or&gt;</code> means any one test
+answering yes is enough:
+<code>&lt;If&gt;&lt;Or&gt;&lt;If VarRef="HasKey" Op="=true"/&gt;&lt;If VarRef="Score" Op="&gt;=10"/&gt;&lt;/Or&gt;&lt;Then&gt;</code>
+would run its Then block for a player with the key, a gold score, or
+both. <code>&lt;Not&gt;</code> holds exactly one test and turns its
+answer around:
+<code>&lt;If&gt;&lt;Not&gt;&lt;If VarRef="HasKey" Op="=true"/&gt;&lt;/Not&gt;&lt;Then&gt;</code>
+runs its Then block only while HasKey is not true. In FlowEditor these
+groups are a chip on the If step that says "all of these are true,"
+"any of these is true," or "this is not true," and choosing the chip
+opens a "When is it true?" panel where you pick which one you mean. The
+reference pages for And, Or, and Not are coming with the rest of the
+reference series.</p>
+<h2>Running it</h2>
+<p>Open the companion project in Unity 6000.7.1f1, open the scene
+<code>Assets/Scenes/Lesson_03.unity</code>, and press Play. Four
+messages appear, one at a time, each with an ACK button. Press ACK
+after each one. First, the gate is locked, because HasKey is false and
+Flow took the otherwise path. Second, the gate opens, because the Set
+steps gave the player the key and ten points, and the same test now
+answers yes. Third, the score is 10, which is at least 10, so the gold
+badge message appears. Fourth, both tests are true — HasKey is true and
+the score of 10 is at least 5 — so the gate stays open. Every Play
+starts fresh from the Flow file's own starting values, so running the
+lesson a second time shows the same four messages in the same order.
+The file you would edit to change any of this is
+<code>Assets/StreamingAssets/Flow/Lesson03-Flow.xml</code> in the
+companion project.</p>
+<figure class="shot"><img src="images/lesson-03-locked.png" alt="Placeholder for a picture of the Lesson 3 locked-gate message">
+<figcaption>The first Lesson 3 message: the gate is locked, because HasKey is false and Flow took the otherwise path. (Picture to be captured; the
+placeholder shows where it will sit.)</figcaption></figure>
+<figure class="shot"><img src="images/lesson-03-gold.png" alt="Placeholder for a picture of the Lesson 3 gold badge message">
+<figcaption>The third message: the score is 10, which is at least 10, so the gold badge is earned. (Picture to be captured; the
+placeholder shows where it will sit.)</figcaption></figure>
+<figure class="shot"><img src="images/lesson-03-both.png" alt="Placeholder for a picture of the Lesson 3 both-tests-true message">
+<figcaption>The fourth message: both tests are true, so the gate stays open. (Picture to be captured; the
+placeholder shows where it will sit.)</figcaption></figure>
+<div class="try"><p><strong>Try this:</strong> in
+<code>Assets/StreamingAssets/Flow/Lesson03-Flow.xml</code>, change the
+score step from <code>Value="${Score} + 10"</code> to
+<code>Value="${Score} + 5"</code>, save, and press Play again. The
+locked and open messages are unchanged. The badge message is now the
+silver one, because a score of 5 fails the at-least-10 test and passes
+the more-than-0 test. The last message still says both tests are true,
+because at least 5 includes 5 itself. Change the step back to
+<code>Value="${Score} + 10"</code> when you are done, so the gold
+badge returns.</p></div>
+<h2>What you have learned</h2>
+<p>An <code>&lt;If&gt;</code> tests a variable with
+<code>VarRef</code> and <code>Op</code>, runs its <code>&lt;Then&gt;</code>
+block when the answer is yes, and its <code>&lt;Else&gt;</code> block
+when the answer is no. <code>&lt;ElseIf&gt;</code> adds more paths in
+between, tested top to bottom, with the first yes winning. Numbers
+compare with <code>=</code>, <code>!=</code>, <code>&lt;</code>,
+<code>&lt;=</code>, <code>&gt;=</code>, and <code>&gt;</code>, with
+less-than written <code>&amp;lt;</code> inside the attribute, while Bool
+and words compare with <code>=</code> and <code>!=</code>. Two or more
+tests combine inside <code>&lt;And&gt;</code>, <code>&lt;Or&gt;</code>,
+or <code>&lt;Not&gt;</code>. Your Flow can now remember and decide, and
+the same test takes a different path when the values change.</p>
+<p>Next, Lesson 4 teaches Flow to do things again: Loop, so a step can
+repeat without being written out again and again.</p>
+<h2>Going deeper</h2>
+<ul>
+<li>Reference: <a href="#">If</a>, <a href="#">ElseIf</a>,
+<a href="#">Else</a>, <a href="#">And</a>, <a href="#">Or</a>,
+<a href="#">Not</a>, <a href="#">Set</a>,
+<a href="#">Flow.UI.Ask</a> (reference pages coming).</li>
+<li>Advanced example: a gate that needs a key and a code, built from
+If and And (coming).</li>
+</ul>
+<nav class="prevnext"><span><a href="lesson-02.html">← Lesson 2</a></span>
+<span class="coming">Lesson 4: Doing things again: Loop (coming)</span></nav>
+</main>
+</body>
+</html>

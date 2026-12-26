@@ -1,10 +1,11 @@
 # Tutorial picture shot list
 
 Every lesson page has pictures under `images/`, each with a caption saying
-what the reader should see. Ten of the eleven pictures are real captures.
-The only picture still to be captured is `images/lesson-00-room.png`, the
-finished tutorial room, which waits for the Lesson 12 room; until then its
-clearly marked placeholder stays, and its caption and alt text say so. The
+what the reader should see. Ten of the fifteen pictures are real captures.
+The pictures still to be captured are `images/lesson-00-room.png`, the
+finished tutorial room, which waits for the Lesson 12 room, and the four
+Lesson 3 pictures below; until each is captured, its caption and alt text
+say it is a placeholder. The
 real pictures carry no placeholder text in their captions or alt text, and
 recapturing one is just saving over the file with the same name.
 
@@ -16,9 +17,9 @@ the exact filename from this list so the page finds it. The picture is
 saved at the Game view size, 1920x1080.
 
 FlowEditor pictures are captured from the real FlowEditor in a browser.
-Open the Lesson 1 or Lesson 2 Flow file in FlowEditor, go to the page
-named below, and save a browser screenshot at about 1600x1000 over the
-existing picture with the exact filename.
+Open the lesson's Flow file in FlowEditor, go to the page named below,
+and save a browser screenshot at about 1600x1000 with the exact
+filename, saving over the existing picture when there is one.
 
 ## Lesson 0
 
@@ -51,6 +52,17 @@ existing picture with the exact filename.
   "Nickname is empty yet" message.
 - `images/lesson-02-nickname-set.png` — after the third ACK, the
   "Now Nickname is Captain" message.
+
+## Lesson 3
+
+- `images/floweditor-task-gate.png` — FlowEditor, Tasks page, the Gate
+  Task selected, Starts by itself on, its If steps visible.
+- `images/lesson-03-locked.png` — Unity Game view in Lesson_03 during
+  Play, the first message: the gate is locked, HasKey is false.
+- `images/lesson-03-gold.png` — after two ACKs, the gold badge message
+  with score 10.
+- `images/lesson-03-both.png` — after the third ACK, the both tests
+  are true message with score 10.
 
 After capturing, commit and push the changed files in `images/` from
 `D:/Tutorial`. The pages already point at these filenames, and a real
