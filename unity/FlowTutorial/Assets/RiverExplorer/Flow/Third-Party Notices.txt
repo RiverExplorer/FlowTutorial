@@ -1,0 +1,24 @@
+Third-Party Notices
+RiverExplorer Flow for Unity 0.1.1
+
+This package includes the following third-party components. Each is
+used under its own license, summarized below. The full license
+texts are available from each project.
+
+OpenSSL (libssl-3-x64.dll, libcrypto-3-x64.dll)
+  Apache License 2.0. https://www.openssl.org
+  This product includes software developed by the OpenSSL Project
+  for use in the OpenSSL Toolkit.
+
+libxml2 (libxml2.dll)
+  MIT License. https://gitlab.gnome.org/GNOME/libxml2
+  Copyright Daniel Veillard and the libxml2 contributors.
+
+zlib (z.dll)
+  zlib License. https://www.zlib.net
+  Copyright Jean-loup Gailly and Mark Adler.
+
+GNU libiconv (iconv-2.dll) and charset (charset-1.dll)
+  GNU Library General Public License (LGPL). https://www.gnu.org/software/libiconv
+  These libraries are dynamically linked and may be replaced by the
+  user with a compatible version, as the LGPL permits.

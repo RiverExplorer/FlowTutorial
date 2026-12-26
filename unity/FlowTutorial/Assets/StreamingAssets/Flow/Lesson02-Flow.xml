@@ -128,32 +128,22 @@
          4. Choose "Kind of value". It starts as "Whole number
             (Int32)"; in the "What kind of value?" list, choose "Text
             (String)" instead.
-         5. Check Where. A new variable starts in the same place as the
+         5. Look at the "Starts as" box. It still shows 0. Select the 0
+            and delete it, so the "Starts as" box is empty and nothing
+            is typed in it. Nickname starts empty on purpose: no
+            nickname has been chosen yet.
+         6. Check Where. A new variable starts in the same place as the
             variable you made before it, and HasKey is in This level,
             so Where should already say "This level (Local)". If it
             says "Whole game (Global)" instead, choose Where, then
             choose "This level (Local)" in the "Where should it be?"
             list.
-         6. Do not touch the "Starts as" box. Nickname must have no
-            starting value at all, and the "Starts as" box cannot do
-            that: clearing the box writes an empty starting value,
-            Default="", and an empty starting value still counts as
-            set. The next steps take the starting value off the line
-            itself.
-         7. Choose XML in the left menu. The whole file is shown as
-            text.
-         8. Find the Nickname line. It looks like this, with a Default
-            part in it: <V Name="Nickname" Type="String" Default="0"
-            Sync="NoSync"/>
-         9. Delete the Default part of that line, the space before it
-            and Default="0" itself, and nothing else. If the line says
-            Default="" instead, delete the space before it and
-            Default="" itself, and nothing else.
-         10. Check the line now reads exactly: <V Name="Nickname"
-            Type="String"/> If your line still has Sync="NoSync" in it,
-            that is fine; leave it there.
-         Having no Default at all is how Flow knows Nickname has not
-         been set yet. That is different from starting as empty text. -->
+         Clearing the "Starts as" box is what makes Nickname start
+         empty. FlowEditor writes that empty start as Default="" on
+         the line. This file leaves Default out altogether, and the
+         meaning is the same either way: Nickname starts holding
+         empty text, and near the end of the Task an IsEmpty test
+         asks whether it is still empty. -->
     <V Name="Nickname" Type="String"/>
 
     <!-- FlowEditor, step by step, to make the Remember Task:
@@ -171,18 +161,24 @@
 
       <!-- FlowEditor, step by step, to make this Ask step:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the UI group and choose
-              "Ask with buttons" in that group.
-           5. The new step shows a Text box, and the Text box starts
-              blank. Click in the Text box and type this message
-              exactly: Hello, ${PlayerName}. Your score is ${Score},
-              and this game has been visited ${Global.Visits} times.
-           6. Choose the "+ buttons" button on the same step. A Buttons
-              box appears, and it starts with OK in it.
-           7. Select the OK in the Buttons box and type ACK over it, so
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Ask with
+              buttons.
+           5. Choose the item that says "Ask with buttons".
+           6. The new step appears at the end of the list. It starts
+              with the word UI and a button that says "ask with
+              buttons". Under it is a row that says Text, with an empty
+              box after the word Text. Click in that empty box and type
+              this message exactly: Hello, ${PlayerName}. Your score is
+              ${Score}, and this game has been visited ${Global.Visits}
+              times.
+           7. Under the Text row, choose the "+ buttons" button. A row
+              that says Buttons appears, with OK already in its box.
+           8. Select the OK in the Buttons box and type ACK over it, so
               the Buttons box says ACK and nothing else. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="Hello, ${PlayerName}. Your score is ${Score}, and this game has been visited ${Global.Visits} times."/>
@@ -191,79 +187,103 @@
 
       <!-- FlowEditor, step by step, to make this Wait step:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Wait group and choose
-              "Wait for something to happen" in that group.
-           5. The new step says "Wait until" and then shows a "choose
-              an Event" chip. Choose that "choose an Event" chip.
-           6. A "Wait for what to happen?" list opens. Choose "A
-              message box closes" in that list. -->
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Wait for
+              something to happen.
+           5. Choose the item that says "Wait for something to happen".
+           6. The new step appears at the end of the list. It says "Wait
+              until" and then a button that says "choose an Event".
+              Choose that "choose an Event" button.
+           7. A panel titled "Wait for what to happen?" opens, with a
+              "Find…" box at the top. Click in the "Find…" box and type
+              message box closes.
+           8. Choose the item that says "A message box closes". -->
       <Wait EventRef="UI.Answered"/>
 
       <!-- FlowEditor, step by step, to make this Set step for Score:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Change data group and
-              choose "Set a value" in that group.
-           5. The new step says Set and then shows a "choose a
-              variable" chip. Choose that chip, then choose Score in
-              the "Set which variable?" list.
-           6. The step now says Set Score to, with a value box after
-              the word to. Click in that value box and type this
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Set a value.
+           5. Choose the item that says "Set a value".
+           6. The new step appears at the end of the list. It says Set
+              and then a button that says "choose a variable". Choose
+              that "choose a variable" button.
+           7. A panel titled "Set which variable?" opens. Choose Score
+              in that panel.
+           8. The step now says Set Score to, with an empty box after
+              the word to. Click in that empty box and type this
               exactly: ${Score} + 10 -->
       <Set VarRef="Score" Value="${Score} + 10"/>
 
       <!-- FlowEditor, step by step, to make this Set step for Global.Visits:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Change data group and
-              choose "Set a value" in that group.
-           5. The new step says Set and then shows a "choose a
-              variable" chip. Choose that chip, then choose
-              Global.Visits in the "Set which variable?" list.
-           6. The step now says Set Global.Visits to, with a value box
-              after the word to. Click in that value box and type this
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Set a value.
+           5. Choose the item that says "Set a value".
+           6. The new step appears at the end of the list. It says Set
+              and then a button that says "choose a variable". Choose
+              that "choose a variable" button.
+           7. A panel titled "Set which variable?" opens. Choose
+              Global.Visits in that panel.
+           8. The step now says Set Global.Visits to, with an empty box
+              after the word to. Click in that empty box and type this
               exactly: ${Global.Visits} + 1 -->
       <Set VarRef="Global.Visits" Value="${Global.Visits} + 1"/>
 
       <!-- FlowEditor, step by step, to make this Set step for HasKey:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Change data group and
-              choose "Set a value" in that group.
-           5. The new step says Set and then shows a "choose a
-              variable" chip. Choose that chip, then choose HasKey in
-              the "Set which variable?" list.
-           6. The step now says Set HasKey to, with a value chip after
-              the word to. Choose that value chip, then choose Yes in
-              the "Choose a value" list. Choosing Yes is what writes
-              the value true in the file below; do not type the word
-              true anywhere. -->
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Set a value.
+           5. Choose the item that says "Set a value".
+           6. The new step appears at the end of the list. It says Set
+              and then a button that says "choose a variable". Choose
+              that "choose a variable" button.
+           7. A panel titled "Set which variable?" opens. Choose HasKey
+              in that panel.
+           8. The step now says Set HasKey to, and after the word to
+              there is a button that says "choose…". Choose that
+              "choose…" button.
+           9. A panel titled "Choose a value" opens. Choose Yes in that
+              panel. Choosing Yes is what writes the value true in the
+              file below; do not type the word true anywhere. -->
       <Set VarRef="HasKey" Value="true"/>
 
       <!-- FlowEditor, step by step, to make this Ask step:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the UI group and choose
-              "Ask with buttons" in that group.
-           5. The new step shows a Text box, and the Text box starts
-              blank. Click in the Text box and type this message
-              exactly: ${PlayerName} picked up a key. The score is now
-              ${Score}, HasKey is ${HasKey}, and visits is
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Ask with
+              buttons.
+           5. Choose the item that says "Ask with buttons".
+           6. The new step appears at the end of the list. It starts
+              with the word UI and a button that says "ask with
+              buttons". Under it is a row that says Text, with an empty
+              box after the word Text. Click in that empty box and type
+              this message exactly: ${PlayerName} picked up a key. The
+              score is now ${Score}, HasKey is ${HasKey}, and visits is
               ${Global.Visits}.
-           6. Choose the "+ buttons" button on the same step. A Buttons
-              box appears, and it starts with OK in it.
-           7. Select the OK in the Buttons box and type ACK over it, so
+           7. Under the Text row, choose the "+ buttons" button. A row
+              that says Buttons appears, with OK already in its box.
+           8. Select the OK in the Buttons box and type ACK over it, so
               the Buttons box says ACK and nothing else. -->
       <Call CallableRef="UI.Ask">
         <Param Name="Text" Value="${PlayerName} picked up a key. The score is now ${Score}, HasKey is ${HasKey}, and visits is ${Global.Visits}."/>
@@ -272,152 +292,196 @@
 
       <!-- FlowEditor, step by step, to make this Wait step:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Wait group and choose
-              "Wait for something to happen" in that group.
-           5. The new step says "Wait until" and then shows a "choose
-              an Event" chip. Choose that "choose an Event" chip.
-           6. A "Wait for what to happen?" list opens. Choose "A
-              message box closes" in that list. -->
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Wait for
+              something to happen.
+           5. Choose the item that says "Wait for something to happen".
+           6. The new step appears at the end of the list. It says "Wait
+              until" and then a button that says "choose an Event".
+              Choose that "choose an Event" button.
+           7. A panel titled "Wait for what to happen?" opens, with a
+              "Find…" box at the top. Click in the "Find…" box and type
+              message box closes.
+           8. Choose the item that says "A message box closes". -->
       <Wait EventRef="UI.Answered"/>
 
       <!-- FlowEditor, step by step, to make this If step:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Decide and repeat
-              group and choose "If…" in that group.
-           5. The new step says If and then shows a "choose a variable"
-              chip. Choose that chip, then choose Nickname in the "Test
-              which variable?" list.
-           6. Next to Nickname there is now a test chip that says "is".
-              Choose that "is" chip, then choose "has no value
-              (!IsDefined)" in the "How should it be tested?" list.
-           7. The If step now has an indented block under it, and that
-              block has its own "+ Add a step" button. The next two
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type If.
+           5. Choose the item that says "If…".
+           6. The new step appears at the end of the list. It says If
+              and then a button that says "choose a variable". Choose
+              that "choose a variable" button.
+           7. A panel titled "Test which variable?" opens. Choose
+              Nickname in that panel.
+           8. The step now says If Nickname, and after Nickname there is
+              a button that says "is". Choose that "is" button.
+           9. A panel titled "How should it be tested?" opens. Choose
+              the item that says "is empty (IsEmpty)".
+           10. Under the If step there is now an indented empty block
+              with its own "+ Add a step" button in it. The next two
               comments are the two steps to add inside that indented
               block, in order. Lesson 3 teaches If properly. -->
-      <If VarRef="Nickname" Op="!IsDefined">
+      <If VarRef="Nickname" Op="IsEmpty">
         <Then>
 
           <!-- FlowEditor, step by step, to make this Ask step:
                1. Choose Tasks in the left menu.
                2. Choose Remember in the list of Tasks, so the Remember
-                  Task is open and its Steps heading is showing.
-               3. Choose the "+ Add a step" button inside the indented
-                  block under the If step. Do not use the "+ Add a
-                  step" button under the Steps heading; that one adds a
+                  Task is open.
+               3. Choose the "+ Add a step" button that is inside the
+                  indented block under the If step, above the "+ or if"
+                  and "+ otherwise" buttons. Do not choose the "+ Add a
+                  step" button below that whole block; that one adds a
                   step after the If, not inside it.
-               4. In the "Add a step" list, find the UI group and
-                  choose "Ask with buttons" in that group.
-               5. The new step shows a Text box, and the Text box
-                  starts blank. Click in the Text box and type this
-                  message exactly: Nickname holds no value yet, so Flow
-                  can tell it has not been set.
-               6. Choose the "+ buttons" button on the same step. A
-                  Buttons box appears, and it starts with OK in it.
-               7. Select the OK in the Buttons box and type ACK over
-                  it, so the Buttons box says ACK and nothing else. -->
+               4. A panel titled "Add a step" opens, with a "Find…" box
+                  at the top. Click in the "Find…" box and type Ask with
+                  buttons.
+               5. Choose the item that says "Ask with buttons".
+               6. The new step appears at the end of the list. It starts
+                  with the word UI and a button that says "ask with
+                  buttons". Under it is a row that says Text, with an
+                  empty box after the word Text. Click in that empty box
+                  and type this message exactly: Nickname is empty
+                  yet, so Flow can tell it has not been set.
+               7. Under the Text row, choose the "+ buttons" button. A
+                  row that says Buttons appears, with OK already in its
+                  box.
+               8. Select the OK in the Buttons box and type ACK over it,
+                  so the Buttons box says ACK and nothing else. -->
           <Call CallableRef="UI.Ask">
-            <Param Name="Text" Value="Nickname holds no value yet, so Flow can tell it has not been set."/>
+            <Param Name="Text" Value="Nickname is empty yet, so Flow can tell it has not been set."/>
             <Param Name="Buttons" Value="ACK"/>
           </Call>
 
           <!-- FlowEditor, step by step, to make this Wait step:
                1. Choose Tasks in the left menu.
                2. Choose Remember in the list of Tasks, so the Remember
-                  Task is open and its Steps heading is showing.
-               3. Choose the "+ Add a step" button inside the indented
-                  block under the If step. Do not use the "+ Add a
-                  step" button under the Steps heading; that one adds a
+                  Task is open.
+               3. Choose the "+ Add a step" button that is inside the
+                  indented block under the If step, above the "+ or if"
+                  and "+ otherwise" buttons. Do not choose the "+ Add a
+                  step" button below that whole block; that one adds a
                   step after the If, not inside it.
-               4. In the "Add a step" list, find the Wait group and
-                  choose "Wait for something to happen" in that group.
-               5. The new step says "Wait until" and then shows a
-                  "choose an Event" chip. Choose that "choose an Event"
-                  chip.
-               6. A "Wait for what to happen?" list opens. Choose "A
-                  message box closes" in that list. -->
+               4. A panel titled "Add a step" opens, with a "Find…" box
+                  at the top. Click in the "Find…" box and type Wait for
+                  something to happen.
+               5. Choose the item that says "Wait for something to
+                  happen".
+               6. The new step appears at the end of the list. It says
+                  "Wait until" and then a button that says "choose an
+                  Event". Choose that "choose an Event" button.
+               7. A panel titled "Wait for what to happen?" opens, with
+                  a "Find…" box at the top. Click in the "Find…" box and
+                  type message box closes.
+               8. Choose the item that says "A message box closes". -->
           <Wait EventRef="UI.Answered"/>
         </Then>
       </If>
 
       <!-- FlowEditor, step by step, to make this Set step for Nickname:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Change data group and
-              choose "Set a value" in that group.
-           5. The new step says Set and then shows a "choose a
-              variable" chip. Choose that chip, then choose Nickname in
-              the "Set which variable?" list.
-           6. The step now says Set Nickname to, with a value box after
-              the word to. Click in that value box and type Captain. Do
-              not type quote marks around Captain. -->
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type Set a value.
+           5. Choose the item that says "Set a value".
+           6. The new step appears at the end of the list. It says Set
+              and then a button that says "choose a variable". Choose
+              that "choose a variable" button.
+           7. A panel titled "Set which variable?" opens. Choose
+              Nickname in that panel.
+           8. The step now says Set Nickname to, with an empty box after
+              the word to. Click in that empty box and type this
+              exactly: Captain Do not type quote marks around it. -->
       <Set VarRef="Nickname" Value="Captain"/>
 
       <!-- FlowEditor, step by step, to make this If step:
            1. Choose Tasks in the left menu.
-           2. Choose Remember in the list of Tasks, so the Remember
-              Task is open and its Steps heading is showing.
-           3. Under the Steps heading, choose "+ Add a step".
-           4. In the "Add a step" list, find the Decide and repeat
-              group and choose "If…" in that group.
-           5. The new step says If and then shows a "choose a variable"
-              chip. Choose that chip, then choose Nickname in the "Test
-              which variable?" list.
-           6. Next to Nickname there is now a test chip that says "is".
-              Choose that "is" chip, then choose "has a value
-              (IsDefined)" in the "How should it be tested?" list.
-           7. The If step now has an indented block under it, and that
-              block has its own "+ Add a step" button. The next two
+           2. Choose Remember in the list of Tasks, so the Remember Task
+              is open.
+           3. Choose the "+ Add a step" button below the steps that are
+              already there.
+           4. A panel titled "Add a step" opens, with a "Find…" box at
+              the top. Click in the "Find…" box and type If.
+           5. Choose the item that says "If…".
+           6. The new step appears at the end of the list. It says If
+              and then a button that says "choose a variable". Choose
+              that "choose a variable" button.
+           7. A panel titled "Test which variable?" opens. Choose
+              Nickname in that panel.
+           8. The step now says If Nickname, and after Nickname there is
+              a button that says "is". Choose that "is" button.
+           9. A panel titled "How should it be tested?" opens. Choose
+              the item that says "is not empty (!IsEmpty)".
+           10. Under the If step there is now an indented empty block
+              with its own "+ Add a step" button in it. The next two
               comments are the two steps to add inside that indented
               block, in order. Lesson 3 teaches If properly. -->
-      <If VarRef="Nickname" Op="IsDefined">
+      <If VarRef="Nickname" Op="!IsEmpty">
         <Then>
 
           <!-- FlowEditor, step by step, to make this Ask step:
                1. Choose Tasks in the left menu.
                2. Choose Remember in the list of Tasks, so the Remember
-                  Task is open and its Steps heading is showing.
-               3. Choose the "+ Add a step" button inside the indented
-                  block under the If step. Do not use the "+ Add a
-                  step" button under the Steps heading; that one adds a
+                  Task is open.
+               3. Choose the "+ Add a step" button that is inside the
+                  indented block under the If step, above the "+ or if"
+                  and "+ otherwise" buttons. Do not choose the "+ Add a
+                  step" button below that whole block; that one adds a
                   step after the If, not inside it.
-               4. In the "Add a step" list, find the UI group and
-                  choose "Ask with buttons" in that group.
-               5. The new step shows a Text box, and the Text box
-                  starts blank. Click in the Text box and type this
-                  message exactly: Now Nickname is ${Nickname}, and
-                  Flow can tell it holds a value.
-               6. Choose the "+ buttons" button on the same step. A
-                  Buttons box appears, and it starts with OK in it.
-               7. Select the OK in the Buttons box and type ACK over
-                  it, so the Buttons box says ACK and nothing else. -->
+               4. A panel titled "Add a step" opens, with a "Find…" box
+                  at the top. Click in the "Find…" box and type Ask with
+                  buttons.
+               5. Choose the item that says "Ask with buttons".
+               6. The new step appears at the end of the list. It starts
+                  with the word UI and a button that says "ask with
+                  buttons". Under it is a row that says Text, with an
+                  empty box after the word Text. Click in that empty box
+                  and type this message exactly: Now Nickname is
+                  ${Nickname}, and Flow can tell it is not empty.
+               7. Under the Text row, choose the "+ buttons" button. A
+                  row that says Buttons appears, with OK already in its
+                  box.
+               8. Select the OK in the Buttons box and type ACK over it,
+                  so the Buttons box says ACK and nothing else. -->
           <Call CallableRef="UI.Ask">
-            <Param Name="Text" Value="Now Nickname is ${Nickname}, and Flow can tell it holds a value."/>
+            <Param Name="Text" Value="Now Nickname is ${Nickname}, and Flow can tell it is not empty."/>
             <Param Name="Buttons" Value="ACK"/>
           </Call>
 
           <!-- FlowEditor, step by step, to make this Wait step:
                1. Choose Tasks in the left menu.
                2. Choose Remember in the list of Tasks, so the Remember
-                  Task is open and its Steps heading is showing.
-               3. Choose the "+ Add a step" button inside the indented
-                  block under the If step. Do not use the "+ Add a
-                  step" button under the Steps heading; that one adds a
+                  Task is open.
+               3. Choose the "+ Add a step" button that is inside the
+                  indented block under the If step, above the "+ or if"
+                  and "+ otherwise" buttons. Do not choose the "+ Add a
+                  step" button below that whole block; that one adds a
                   step after the If, not inside it.
-               4. In the "Add a step" list, find the Wait group and
-                  choose "Wait for something to happen" in that group.
-               5. The new step says "Wait until" and then shows a
-                  "choose an Event" chip. Choose that "choose an Event"
-                  chip.
-               6. A "Wait for what to happen?" list opens. Choose "A
-                  message box closes" in that list. -->
+               4. A panel titled "Add a step" opens, with a "Find…" box
+                  at the top. Click in the "Find…" box and type Wait for
+                  something to happen.
+               5. Choose the item that says "Wait for something to
+                  happen".
+               6. The new step appears at the end of the list. It says
+                  "Wait until" and then a button that says "choose an
+                  Event". Choose that "choose an Event" button.
+               7. A panel titled "Wait for what to happen?" opens, with
+                  a "Find…" box at the top. Click in the "Find…" box and
+                  type message box closes.
+               8. Choose the item that says "A message box closes". -->
           <Wait EventRef="UI.Answered"/>
         </Then>
       </If>
